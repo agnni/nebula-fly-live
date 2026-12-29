@@ -1,0 +1,698 @@
+{
+  "assets/branding/generated/NebulaFly-Deep.png": {
+    "sha256": "80d1991139a03151a596a973b801949a4aa384308ca2968f6ca0431fa7730135",
+    "terms": "GPL-3.0-or-later"
+  },
+  "assets/branding/generated/NebulaFly-Deep.svg": {
+    "sha256": "a68bc7c7f5973abe04aadb25fbd64dc2594e2f4ff6d5136ed1a20df90d0a2a41",
+    "terms": "GPL-3.0-or-later"
+  },
+  "assets/branding/generated/NebulaFly-Electric.png": {
+    "sha256": "d9e6a1343f63a056f90038527ca5f2f43968dfad91768a3e61041e4f84818d70",
+    "terms": "GPL-3.0-or-later"
+  },
+  "assets/branding/generated/NebulaFly-Electric.svg": {
+    "sha256": "961381b905c755218517b4b928a6ce027e4740d171a939a28cef577a89d6b367",
+    "terms": "GPL-3.0-or-later"
+  },
+  "assets/branding/generated/NebulaFly-Green.png": {
+    "sha256": "c4dbd08a689e5f1696b97f9db7cb1b31d52652a0547985eeb0d5527e4c2dbd87",
+    "terms": "GPL-3.0-or-later"
+  },
+  "assets/branding/generated/NebulaFly-Green.svg": {
+    "sha256": "90fbdfbb988f44aa5458fed65ff3cf680ce2178d2093960b83b09ad42e9f8613",
+    "terms": "GPL-3.0-or-later"
+  },
+  "assets/branding/generated/NebulaFly-Live-Study.ico": {
+    "sha256": "2873926114144c0228034b2fd0e6c4d73f3e420358d0fa01fd850a54491a7b37",
+    "terms": "GPL-3.0-or-later"
+  },
+  "assets/branding/generated/NebulaFly-White.png": {
+    "sha256": "356aaa12670a30939c18908e820ced9433d060032e1c29e7faff24279669783a",
+    "terms": "GPL-3.0-or-later"
+  },
+  "assets/branding/generated/NebulaFly-White.svg": {
+    "sha256": "a2f9422151a8cd809282b73e927909b491254692ef14489e0016cead18b0da08",
+    "terms": "GPL-3.0-or-later"
+  },
+  "assets/branding/generated/NebulaFly.ico": {
+    "sha256": "9b6c5c0df2e07414e9fb9b57e7aec8d60df5ab811807d4b72ea19b6dca56d348",
+    "terms": "GPL-3.0-or-later"
+  },
+  "assets/branding/originals/NebulaFly.svg": {
+    "sha256": "9fb9460e1b6d8a2448a78109abd37d0e36af5c8108456afa381b585fc987d9d5",
+    "terms": "GPL-3.0-or-later"
+  },
+  "global.json": {
+    "sha256": "67f1104d91bfe909746d7fad0586aa73a5a099cc18c11b89d8201221e5a0a66e",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Output/NebulaRelay.Output.csproj": {
+    "sha256": "e69683a96bea2f059e0846b14b349d1b7d064241dcdc6ba0b3f0330e2d9d14fa",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Output/OutputController.cs": {
+    "sha256": "2894ad798a3bbf5e6786026d9c5d3b4db08fd53c03767477c8e8fc740481344b",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Receiver/BgraBufferLease.cs": {
+    "sha256": "bc78a73377b5c99db1534826c4ab968bc2d55ced4759fdd8bfd6ccf324287761",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Receiver/BgraBufferPool.cs": {
+    "sha256": "3f52d87d0c51e071ba641eb27729012c74f8bd482ba8ea22ecab1645c726f705",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Receiver/Compatibility/AccessUnitAssembler.cs": {
+    "sha256": "898689c37942238711e257fa66fba436c5a2073c84b70c4466c8add501c85d70",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Receiver/Compatibility/AccessUnitLabTests.cs": {
+    "sha256": "bf2d49fbcd930403c5859b68c9def1751a7c33659114ec44a9b7a2ab604cea83",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Receiver/Compatibility/AdaptiveRetention.cs": {
+    "sha256": "ffe48298d031649e4bfd8b6cace7952d150378a3b181767df4918e37a4b27de8",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Receiver/Compatibility/BatteryBenchLimits.cs": {
+    "sha256": "a5ac2b756b0aa34e50934bfe6610544a4d86703ee48bedf963856c9f08a1d593",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Receiver/Compatibility/CompatibilityEngine.cs": {
+    "sha256": "d9f8d27e17bc14d41331da9cd71e091fb96584c10451eabb2c5bfad4c1c1b8ef",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Receiver/Compatibility/CompatibilityPacketStream.cs": {
+    "sha256": "9b44e8c735bc55a69ae96de5c27e5b3691f33fcd562df6524f86c2b6b4ecf3c1",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Receiver/Compatibility/NativeAttemptJournal.cs": {
+    "sha256": "74781c882ddc1d9c3fdad7b5e79612284d4a5390fba26d7f19beddc4dcf42214",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Receiver/Compatibility/NativeCompatibilityDecoder.cs": {
+    "sha256": "c1406c16c640429caa2af7748be6437a23b240326dcd28bd62abf5602e45407c",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Receiver/Compatibility/NativeFragmentRecovery.cs": {
+    "sha256": "ec6b6fd9c91e5ff3334c98f1617971b4156eaeb932016d6ffb3cb35dcf932226",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Receiver/Compatibility/ProtocolEvidence.cs": {
+    "sha256": "0a26dad9886b11192e874fd30ba859f0960d4932455be6e078f170e0eb3cebbd",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Receiver/Compatibility/SubscriptionRecovery.cs": {
+    "sha256": "666128f4afb819d9bcb625a620b222ce396715b6a25be9e5ae495036c663c968",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Receiver/Compatibility/SubscriptionRecoveryAssisted.cs": {
+    "sha256": "7fb3916c83aee8ade517e7127cad0da0add8d25c763592145c0268a42ab11a52",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Receiver/Compatibility/SubscriptionRecoveryAutomatic.cs": {
+    "sha256": "6931e2a6d8884856454d33f578a9b60138c66cf365617e4464cb1086a905647c",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Receiver/Compatibility/Upstream/FfmpegVideoSession.cs": {
+    "sha256": "cea365d8bcfe661054772ff52f7ba924fed17a53aa7460d3d7dd23714d6bda55",
+    "terms": "GPL-3.0-or-later AND MIT"
+  },
+  "src/NebulaRelay.Receiver/Compatibility/Upstream/LICENSE": {
+    "sha256": "63681f26470f03c12c3bd32af9ba510f4c4bee0fa381a7550c8a1e78c6d6289a",
+    "terms": "MIT license text"
+  },
+  "src/NebulaRelay.Receiver/Compatibility/Upstream/LiveProtocol.cs": {
+    "sha256": "429e782ab77fa7e303f9d3dc107b5ccbaa63404d563ae8ed281718ae50cf6b7e",
+    "terms": "GPL-3.0-or-later AND MIT"
+  },
+  "src/NebulaRelay.Receiver/Compatibility/Upstream/THIRD_PARTY_NOTICES.md": {
+    "sha256": "34c98a0e3ffb26bc07586d611f68c7d5c64b4e012f7cfb7fe40db476635528ca",
+    "terms": "historical upstream notices"
+  },
+  "src/NebulaRelay.Receiver/Compatibility/Upstream/UdpVideoReceiver.cs": {
+    "sha256": "0102ca74a6b63e7653936afebcdcd86f355883bb8f03f98f9b20d9ae5ca3007b",
+    "terms": "GPL-3.0-or-later AND MIT"
+  },
+  "src/NebulaRelay.Receiver/DatagramPipeline.cs": {
+    "sha256": "53e7eeac8fdae65ffc753f53b9d34b06b0648cd0fd25b968fabf08ea39cd32cf",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Receiver/DecoderBoundary07.cs": {
+    "sha256": "956b8fbee6d8925fbadfd548f7b33dd6804408e694eefa155750b345e22018fb",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Receiver/FragmentReassembler.cs": {
+    "sha256": "a101dffd0e4784fa69573b49c344f6aa37f5e1ada0ab65cecd20028529cbfbc1",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Receiver/H264AnnexB.cs": {
+    "sha256": "7ad68b29ee203776400980d9430ca34475c335d258e21c7194da3b6136e7c99f",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Receiver/IReceiverSession.cs": {
+    "sha256": "77bfab1275a6a3bb7e75d891e77a8dbc29e0ad57aa11aed3454d2b285d48e74b",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Receiver/IntegratedAccessTests.cs": {
+    "sha256": "c078fb5fc4d00f4ad8e55d39a84e2620b1ce47f3dceee294e8c2107c21978d3a",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Receiver/IntegratedReceiverTests.cs": {
+    "sha256": "600aad0ff2b81d0180ee9f80c7b03f531378339327cb3399b727bf674ec43c5b",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Receiver/IntegratedSession.cs": {
+    "sha256": "c9cfab700d4d88f7c1390cd80c0a2a06f2604e84fc1dc20a44ab67c037a49d19",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Receiver/LICENSE.LiveView.txt": {
+    "sha256": "63681f26470f03c12c3bd32af9ba510f4c4bee0fa381a7550c8a1e78c6d6289a",
+    "terms": "MIT license text"
+  },
+  "src/NebulaRelay.Receiver/LiveViewProtocol.cs": {
+    "sha256": "31ac991c30d3789d13740b03d54259cf450eb16080aefc4d82f399c859da30ae",
+    "terms": "GPL-3.0-or-later AND MIT"
+  },
+  "src/NebulaRelay.Receiver/NebulaRelay.Receiver.csproj": {
+    "sha256": "26e9283e5c72db7aaf95eef53fed51d961bd7514c2f903dbdc3167a78f6f5474",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Receiver/PersistentH264.cs": {
+    "sha256": "35b5a3cf33a51c686033fc3ace90de56436db9ac47c009ac544482c8665ca32c",
+    "terms": "GPL-3.0-or-later AND LGPL-2.1-or-later"
+  },
+  "src/NebulaRelay.Receiver/PersistentReceiver.cs": {
+    "sha256": "075a263fdd2335b91c959396b4d9dfbac0cdfcd922777ad49c4e8eea3f921c32",
+    "terms": "GPL-3.0-or-later AND MIT"
+  },
+  "src/NebulaRelay.Receiver/ReceiverEngine.cs": {
+    "sha256": "9aacb78678ac3c77ddbb40836f450a85b7cf00d062be8074e621a9ffe3565d50",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Receiver/ReceiverPerformance.cs": {
+    "sha256": "6397e8a76d0472bd7168a6715ae3e424b13789cda0887f6480aeb3e593cf8745",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Receiver/RecoveryWindow07.cs": {
+    "sha256": "f5c02860109a28d69bf5e63218ff0e6bbcc408077f091ddaf9380487a6a776c9",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Receiver/RndisTransport.cs": {
+    "sha256": "1b0db87b8ea037d015c5af80554d9e443d084b0e3aaed310a7f089444e474e6d",
+    "terms": "GPL-3.0-or-later AND MIT"
+  },
+  "src/NebulaRelay.Receiver/SignalEpochDiagnostics.cs": {
+    "sha256": "6925bf33a04762526aab01896e0cb888103c10454ee3e022a28dc8f6990bf24e",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Receiver/UnitOrderer.cs": {
+    "sha256": "6258c6893f6aa1dfa1dbd7eeefcac38f525fda9bf9a661dc1b903f4990ff77ba",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Receiver/VideoDecoder.cs": {
+    "sha256": "6282687d608a03eeec250fb71ec303fe5450387e7b61603cf51aa855988957d0",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/AcquisitionLab.cs": {
+    "sha256": "a2f1a39ffdafc67c00072379b8b7bd04113467dae4e865a2fe6b59b7907d9744",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/Adapter34.cs": {
+    "sha256": "761a5f7e029a895edea2b4162e6ee113d44ca9371dacf0422ffbedc3bd81a1bf",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/AdaptiveGuards.cs": {
+    "sha256": "db0713bbfb3260f9f0638c92badc9c66474b26b84e168141d7b22114519f07ae",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/AdaptiveLab.cs": {
+    "sha256": "8ff78ee7e14e5ff33144933aa72d33f3e94d5c4b27f51670b64a902d8d6c3ec4",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/AssistedLabFaults.cs": {
+    "sha256": "d27b28c3cdf7d5a70f617fa8c66444257e369a1263b3ca68c208b817bc634b6a",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/AvPipeline.cs": {
+    "sha256": "d375c287c92250464c20b81c5935d39eb6e8c01ebdd7629edd7ad3ddd966335a",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/CleanEdition.cs": {
+    "sha256": "34101047f80a467e60be5bb7a2c7d4565748bc0a3c923edd6b54c56c2c7dfeb8",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/CleanRaster.cs": {
+    "sha256": "7911949f3f27e4e119f563549ecf2351700645f986e17d1996fe85ed6acdc486",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/Color06.cs": {
+    "sha256": "f784cd8484975746273f22f058835f18909aa7b41a9b3420bd82a9b981438fae",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/ConnectionSupervisor07.cs": {
+    "sha256": "c5895cbe9bb5d82254a41c2fd2eb589db4cf58e3b696efb3ffafdde5edbcab8e",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/ContinuousProgram.cs": {
+    "sha256": "885b8a45317d70744c55ad2475b58861b37575c8734477ba4aef43aeb8bc46e5",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/ContinuousProgramLab.cs": {
+    "sha256": "b15c2d421b71ec2d0b7bd28a2d4140b6a620057680a7593b50b07c0afd4fe5aa",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/ConventionalStartup.cs": {
+    "sha256": "b7acaeb754d7e54ca60e10cd2f41d1750c3147509b564b4e913454896ab0ccc2",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/CoreChecks07.cs": {
+    "sha256": "05885dea95e50968b876b4c9e3d57cd1efd870ea84e4d7c5c871ced321e8be44",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/CoreSession.cs": {
+    "sha256": "e7522c06727a05eaad53e87c48bd993f90aec8eddcdb35db99ab3a73be4a1eb6",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/CubeLut.cs": {
+    "sha256": "ef1fc29d98faab8b9e7854a9c7bec6b965fcbe4f0428b2c3ff07447deb15d1f6",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/DiagnosticWindows.cs": {
+    "sha256": "af3939790ca00f06eb9ada78d406e8f8d8eacc9af6f705c032a865504e87b92d",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/EvidenceReplay.cs": {
+    "sha256": "90b0d567ca34d2a8673abf802123d87159b31a0c201a7024010197c59248835f",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/Fonts/OFL.txt": {
+    "sha256": "564ce565c371c5e5bbf286006565a7c9aa55a9f56e7ca58d56e05d649dd61a72",
+    "terms": "OFL-1.1 license text"
+  },
+  "src/NebulaRelay.Studio/Fonts/SpaceGrotesk-Bold.otf": {
+    "sha256": "be8709abe941dcc98f3625663b340ca20dc90cd6806ee76bd68b568097b6368f",
+    "terms": "OFL-1.1"
+  },
+  "src/NebulaRelay.Studio/Fonts/SpaceGrotesk-Medium.otf": {
+    "sha256": "37cf87252dcbdf51a6cd753ff991cb3376a47390ba23fdfb371074a34db65b63",
+    "terms": "OFL-1.1"
+  },
+  "src/NebulaRelay.Studio/Fonts/SpaceGrotesk-Regular.otf": {
+    "sha256": "3697c882a7e56163e17a7ffc7500e037da9ad90a86552e49f2678050ba503167",
+    "terms": "OFL-1.1"
+  },
+  "src/NebulaRelay.Studio/FrameHub.cs": {
+    "sha256": "a7e7a96b031e8060b77c745811ea9bc68424c64222a449da8153fce0c40362c0",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/FramingGuide.cs": {
+    "sha256": "45ca1ace623bd237a48dddb453cca796889333bbdf01d5ee011d616484b0f0b2",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/FreezeWpfProbe.cs": {
+    "sha256": "d691046d0444e292678455894a261cf2f89c21efb414f0a3ea7b1bc931c9e880",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/FullProgram.cs": {
+    "sha256": "396415fafdcbc3d2c257b34da1ae223a8b4ae3de0e8ba3ee082d617bc83a0897",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/GpuPreviewHost.cs": {
+    "sha256": "0c31533e01917d8a8b9eeee6f0b1cac5a0c5876656943e217d2820d1e82abb06",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/InspectorScroll.xaml": {
+    "sha256": "7431b70049a27f8766e747b7a5ae9e2a815ed283741e1f82f18f9fc6bbc89955",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/InstantMotion.cs": {
+    "sha256": "6f0bf6d74c6cb15beff4b9c30073a0c631e83c1c980b81e7c8228c1af7517f1f",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/IntegratedR1Lab.cs": {
+    "sha256": "3678c4827f7d0214cb6afec241a8415627f7aa9271ab69dc1d5b2360f6af39a2",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/IntegratedSafetyTests.cs": {
+    "sha256": "25999a6cfe061c33beab606713c87833c130497ae48acba656d3f693cc23b182",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/IntegratedSessionTests.cs": {
+    "sha256": "a2fc5939eea73309285c7794ad628577212cafc0262dcb0e71122c64daf377aa",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/LabWire.cs": {
+    "sha256": "09822f1cd2db1f6d0b9c6c5110ca6d189dc3ad3ddf89f7976b00f2c5c2aa9098",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/LifecycleLab.cs": {
+    "sha256": "e962e79d2931df1734e9fb43d01ad7a2671745faeef91481e83856c3284c8d5b",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/Localization/Strings.en.xaml": {
+    "sha256": "d52ca69cbf6eab847d76ebb12f86dbd93a52bfef17b8ed08a39a291694e8d350",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/Localization/Strings.es.xaml": {
+    "sha256": "136b81b375ca7190534eb71ef470fccfc8e71eee2cb00a5be62530375f1d2df4",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/Movie20.cs": {
+    "sha256": "95e59e9d5ba42409fac47b6bcf52b2a701f01dec713abc6f853df92f4b074d2e",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/Mp4Timing.cs": {
+    "sha256": "0775d26f20ff11a7080e1b51681ee206450fa3478c6971dd52352489756bde28",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/NebulaGlass.xaml": {
+    "sha256": "9bbad6e06d9d7d1aa0b1e1d62238fa75f62e2af5353317cf7cf0fbdca817502a",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/NebulaMark.xaml": {
+    "sha256": "508e66bb4ea5cc652e7fb434a688240c47eaf14de9fe7bb8ebff5b9d4cfb483c",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/NebulaModuleIcons.xaml": {
+    "sha256": "98d927fcca958898241b07f43ae9e08a4e164f62185580404616ab7147cdc5da",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/NebulaRelay.Studio.csproj": {
+    "sha256": "5b18c3e09be6c8f86553d39dd818597405f2b9eea0bd100212fdb905545d6175",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/NebulaTelemetry.xaml": {
+    "sha256": "bf2f07ed28717f4d727dcdff062bf3df63b8a3139e0cc8a16c587fd7295bcf89",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/OutputHost.cs": {
+    "sha256": "396a78eca8f34e9d2fc9b3ef330aee25e6ddea056154f24107ba0cabad77b5bd",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/OutputIndicators.cs": {
+    "sha256": "41c0bb9aa7879e5be64744133c192244624c42cb2ace089049d72b6642b2abbe",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/OutputInspector.cs": {
+    "sha256": "c7eddeae86bfb7278105f4bec3b1d20e20b0d4df0c2399c6cdb39a3b3ee9778e",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/OutputSelfTest.cs": {
+    "sha256": "90d5aee94d4fdfe0cc3f9d4c0ddc0e64402948a381df85a01a62e440a24420ea",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/PersistentReplay.cs": {
+    "sha256": "d4f4d16e10f67c188348f827e51995ffb501200b373c69f104704c1669be8018",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/PhysicalLifecycle.cs": {
+    "sha256": "6799c4a69e065fe818b72b0aa0f04ef7409a40f369ba557663dd448f3bce34bb",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/PhysicalLifecycleEntry.cs": {
+    "sha256": "43d24dc98af2e90016633c3d4c8aa0d6eed4d7742287f89ab99bbd798cc0cc09",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/PhysicalPresentationBenchmark.cs": {
+    "sha256": "70df06d73c233470e7db11a0806b7ee6072622637fe2d2a09e51c5bc3877234c",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/PhysicalProgramProtectionRun.cs": {
+    "sha256": "9bdbb59526a1dc0edf9f6c91d2cb6e84bd797ac24157fde1015d337b8540438e",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/Portable05.cs": {
+    "sha256": "e427396ab4c5349e6bf7b564a044c2146497cc796a8845e97ba9c965d2395777",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/PresentationBitmap.cs": {
+    "sha256": "5212029ac56e5052d526f0e2cb9a50b628b3fe3f7a6deabf7d4e5407f56d6b9e",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/ProductionStandby.cs": {
+    "sha256": "afd93e91c899075f24748fc4d508400b5632846fcbcb8ee8cea9bc61064bb87e",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/ProductionStandbyLab.cs": {
+    "sha256": "b0c178a50801d0006fcc5ac1a7d807d0625b6f6208f7e8bbf09a7b7e55f05d99",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/ProductionStandbyUx.cs": {
+    "sha256": "f488b0b6545c4bf06c77febd6ab3767ca89d1f49ca8e12ced31431a4b5b9fd98",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/Program.cs": {
+    "sha256": "ce095402a5d151c55765232051e1133385a247454446a1a04754cbd93dd1bf32",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/ProgramDestinations.cs": {
+    "sha256": "d0d73f23902407a636ece1a237356d343bd8a91bed0b75364c22e6ddd232053f",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/ProgramSurface.cs": {
+    "sha256": "6f416b6a9cd532fef3b2be5e6f39c76299de5a2fdb10ee1b75b4e0f9a4d14d36",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/RecoveryCore.cs": {
+    "sha256": "79f7108d2481b659b78b7e3da616bd0a57e9fb58a0b9b8408193e47cc331bdd4",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/Sharing34.cs": {
+    "sha256": "691318b12114e312336e0e448a07dee6817d2fb9e7956f206dc8cdd31c911f57",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/SignalFreshness.cs": {
+    "sha256": "6790c6eea1eb34995a7e0f3ba5ab205d1aa5a2d03de7193961340d4932dbec58",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/SignalStates07.cs": {
+    "sha256": "e204abbe0081b2993b24bb7ae3ef4fdc457ab025068782b9d0f19c02f86ab41d",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/SpoutOutput.cs": {
+    "sha256": "9fba7bd9d84b41f9195285aa6903bf35c17c758021a74ecc5d560730308fef6f",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/StandardLink.cs": {
+    "sha256": "bc83e8696a4d3d80352d93467995714d2ad5c339c0808b6735dab3f9546a82e4",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/StrategicAdapterObservation.cs": {
+    "sha256": "b3e624850f2dd44272f69f97114b683f4539c1003c1f40f7f92fd6b3139742f2",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/StrategicAvImports.cs": {
+    "sha256": "9087a69bb7c9490f6c6505a3cdc3ced73cf0a64d4cd3706b9148292a87bd4000",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/StrategicNativeAvBench.cs": {
+    "sha256": "a9ca25da223a57165789e5b60ab36282e3dfecc24f9760208259a7a00e02ec48",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/StrategicProgramGpu.cs": {
+    "sha256": "3a524e2176ff3063f781b0449e705295d23f736a42b1f557605704e1127a653e",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/StrategicRecorder.cs": {
+    "sha256": "08de078168b75f3ef7259dbc455b00f013d3f87be4416695560d5af833263ef9",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/StrategicStudio.cs": {
+    "sha256": "12908c04fa1c0b28744c6de6c17677d5c2083c2401c24d46d5f68317f6b8eea9",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/StrategicStudioAv.cs": {
+    "sha256": "bc9dd283e0932728140adcca201867f78dc23acdb4105aa242d75d6cf823ab0e",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/StrategicStudioRecorder.cs": {
+    "sha256": "1378fb38210340cc72332c21848817862c36ef50ee52acdaf6fac9f62f82987f",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/StrategicStudioSprint.cs": {
+    "sha256": "06b21463160fb359131bd567dc8ca8b457be00fecd3c0b859de77a40296d988b",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/StrictRegression.cs": {
+    "sha256": "fb9de5375862e9a314112598cd315f69ae51a917ff07adbc2a346081cc5da827",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/Studio.manifest": {
+    "sha256": "723ae681083491248adc098b1553c57b4beb2cc1dd47ce31ec43e5dcba5cee19",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/Studio04Sustained.cs": {
+    "sha256": "2fbaf346adf44984bea759afdc2b70b5527a086838730c94df32bd7bd63621b1",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/Studio04Tools.cs": {
+    "sha256": "0cf2e408cf5fdde81580344f75139d911222991a54066daf80fb44d7fcfcf4f7",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/Studio05Performance.cs": {
+    "sha256": "68e4c5e04998f2f34ebd04875d3cdf9e9fa07b514f3e53b4b46285bf772b373e",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/Studio05Spout.cs": {
+    "sha256": "acfe36c36234a1b8c66cf7a4711150367b805dc03dddaa00d858094436d5b5e1",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/Studio06.cs": {
+    "sha256": "b0a25f9d5a1f92b9c345133a5ed594cafae54f47d0c3b7d3317fb49008928796",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/StudioAssistedRecovery.cs": {
+    "sha256": "cc72b3affaa3d16c935c41c6db0aeb0ce39993381e55abc3ae174ea45f2b262a",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/StudioBuild.cs": {
+    "sha256": "10528c7674f4854c37d80d84fd3e96946bea91b20d84a849257cea8869959855",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/StudioChrome.cs": {
+    "sha256": "bb9f4ab20996ac65bb8192ae035ad6ad2d1100363857335174eef4bf4f8ab028",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/StudioConnection.cs": {
+    "sha256": "884cea248af16037553f3533e9b32b0f0f7e0d21a5b07e8882f711a90a889e4d",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/StudioCrossover.cs": {
+    "sha256": "9aaabfe6d3344c17ed6385ee578a3ed64f6d43c73fdf366b948405f8474ad321",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/StudioDialogs.cs": {
+    "sha256": "8ecfd44b604231cb205da20c8b69146bb521ff8a54ab3f67166ef10448ea9a52",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/StudioInspector.cs": {
+    "sha256": "f4af31dbaf9b77229c5099db6bbd623f9c81a47a4c70889313b88f26cbca2a84",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/StudioManualProgramProtection.cs": {
+    "sha256": "1c6da8172386693d11670e5906277a1bf2827731fcc53bbb51efa1267e4a9606",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/StudioManualProgramProtectionSelfTest.cs": {
+    "sha256": "5139890a3fd2fe5cdb83303e3cbd4e8a429cea79d97580c4fda06dd735830c97",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/StudioMeasurement.cs": {
+    "sha256": "aefa96798c2d3f5a5e0698e4a0a5c152846fb9be636e4c1251c90f2c9ed2c5c2",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/StudioOptions.cs": {
+    "sha256": "b39f54a700bb48318ae3afd4e444b7ad090f72c615ca5f11f84fa4eaf1a067b4",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/StudioOutput.cs": {
+    "sha256": "a10d03793a4ce4200c158e3f8940b75a81fa41be4eab8ee46e5d26b9052cd826",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/StudioPersistent.cs": {
+    "sha256": "3f336fd422c9bdc8c932fd6a1e2f4a31adbdbb6971e01bf576a74a4ec4a4b804",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/StudioPhysicalProgramProtectionSelfTest.cs": {
+    "sha256": "b2420e59fff0e7e946de7a2b651d4320f1189949fcc46e2280b709cc44e957e7",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/StudioPresentation.cs": {
+    "sha256": "6d773e5e0e0625fa81e91917908317a607bebe868bc1d5e22cc66377af3c1a5b",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/StudioPresentationLab.cs": {
+    "sha256": "adfc5306d4b8bf788ab6634a9b54250486aee6dd6dd050f8260b2ebd2bd0b9fa",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/StudioR1ActivationTest.cs": {
+    "sha256": "cfccf9defc0b969444e3fa9dda4227b21a0dde9dfdaea7599b21ffafe95bb9fc",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/StudioRecoveryObservation.cs": {
+    "sha256": "bae2e82bfd6d93c891919343361388c44f4b2e7ffdde7e52546be1c4ac767ccd",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/StudioRefinementSelfTest.cs": {
+    "sha256": "56ef8571bd52972a626f06cd8532b22624312a83f52e8d1a8380e03b0dc9c238",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/StudioSelfTest.cs": {
+    "sha256": "43bec8be600a448a6679c863f40b6e2da877500f92b5e1ba36ca4a4a8f69410d",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/StudioSession.cs": {
+    "sha256": "8004031df92ea03aa084c528777a2492b191a3011421409d01208a1b159e2ae5",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/StudioSignalDiagnostics.cs": {
+    "sha256": "0f70807de6859a9c824e6c8a35ba79c57f6d4bf65f8cc6482fdce409cfdd9ac9",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/StudioSmartAcquisition14.cs": {
+    "sha256": "d14b4b78bf13b118a83dc7724042db68436fbce6a08fc191e4a8516642f64a4f",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/StudioSmartConnect.cs": {
+    "sha256": "1f1ab92b7449c78013f625ab0012aea900c26baa4dd74277f134992fcb6203c0",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/StudioSmartConnectionSelfTest.cs": {
+    "sha256": "5feba5647e2a8bfefa016ca3e04e440ba4ab2499e43decf97e00ea27d1af8fee",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/StudioTelemetry.cs": {
+    "sha256": "5332c8a8c4d51eed0b76bed687b30f8b70eb572a5dd6096362a70a6593daba60",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/StudioTelemetryControls.cs": {
+    "sha256": "41461f6af2a3cff1008ecc6dff824bcea8db26b8f17bb287b07ddc505e5ac7f4",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/StudioText.cs": {
+    "sha256": "2cf25d2731f9ded4c9209f77053d6727b531f687674ffa5d5203f7c0907a7585",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/StudioWelcome.xaml": {
+    "sha256": "6227af7381ede67459e168bf1b3acee5d761d2b4a642aba55d94237bbadcfe8f",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/StudioWelcome.xaml.cs": {
+    "sha256": "68f2949cf613968ccc2b9ea1765f1b759420de93761f306730269377b783949d",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/StudioWelcomeNavigation.cs": {
+    "sha256": "9b5bcd3a43d0fdfe6223ce614f99d8e7a09d3172a00acb0bfee3f5ef10c81976",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/StudioWindow.xaml": {
+    "sha256": "3fa5af6a02dc6e45d24399eaf6b61dfb53de0b9e41f1807b5486f6bcc981fd18",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/StudioWindow.xaml.cs": {
+    "sha256": "01350e217eaefe517ee7e8cf9536f469e9247d42e0637b5aed2fb7b961f36c02",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/VideoMonitor.cs": {
+    "sha256": "929b828467399baa8dfcd43ca3a50d7082979885606e00187dd6a7b9f4365265",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/WindowsDisplayTopology.cs": {
+    "sha256": "1812a41fdd0d94316c723dccce104968fbf3c1ab6c66a722b977db6a56dcf61f",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.Studio/WorkArea.cs": {
+    "sha256": "6d89e1f7be7881bbe20734ab31150ff69ef5e678779e7f3f8d061409b2be289a",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.VideoFraming/NebulaRelay.VideoFraming.csproj": {
+    "sha256": "e69683a96bea2f059e0846b14b349d1b7d064241dcdc6ba0b3f0330e2d9d14fa",
+    "terms": "GPL-3.0-or-later"
+  },
+  "src/NebulaRelay.VideoFraming/VideoFraming.cs": {
+    "sha256": "4eeb16e431a49770cc81ba7aae49457de476f20b40ad667a77b6390936dd4abd",
+    "terms": "GPL-3.0-or-later"
+  }
+}

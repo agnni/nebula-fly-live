@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <PlatformTarget>x64</PlatformTarget>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AssemblyName>NebulaRelay.Studio</AssemblyName>
+    <Product>Nebula Fly LIVE</Product>
+    <VersionPrefix>1.0.0</VersionPrefix>
+    <ApplicationManifest>Studio.manifest</ApplicationManifest>
+    <VersionSuffix>rc.v1.clean.7</VersionSuffix>
+    <ApplicationIcon>../../assets/branding/generated/NebulaFly.ico</ApplicationIcon>
+  </PropertyGroup>
+  <!-- The standalone source kit materializes these links beside StudioWindow. -->
+  <ItemGroup Condition="!Exists('Adapter34.cs')">
+    <Compile Include="../SpoutProduction/Adapter34.cs" Link="Adapter34.cs" />
+    <Compile Include="../SpoutProduction/Sharing34.cs" Link="Sharing34.cs" />
+    <Compile Include="../Min3/OutputIndicators.cs" Link="OutputIndicators.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Fonts/*.otf" />
+    <None Update="Fonts/OFL.txt" CopyToOutputDirectory="PreserveNewest" />
+    <Resource Include="../../assets/branding/generated/NebulaFly.ico" Link="Branding/NebulaFly.ico" />
+  </ItemGroup>
+  <PropertyGroup Condition="'$(HybridPortable)' == 'true'">
+    <DefineConstants>$(DefineConstants);HYBRID_PORTABLE</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(EnablePhysicalPresentationBench)' == 'true'">
+    <DefineConstants>$(DefineConstants);PHYSICAL_PRESENTATION_BENCH</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(EnablePhysicalProgramProtection)' == 'true'">
+    <DefineConstants>$(DefineConstants);PHYSICAL_PROGRAM_PROTECTION</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(EnablePresentationCrossoverBench)' == 'true'">
+    <DefineConstants>$(DefineConstants);PRESENTATION_CROSSOVER_BENCH</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../NebulaRelay.Receiver/NebulaRelay.Receiver.csproj" />
+    <ProjectReference Include="../NebulaRelay.VideoFraming/NebulaRelay.VideoFraming.csproj" />
+    <ProjectReference Include="../NebulaRelay.Output/NebulaRelay.Output.csproj" />
+  </ItemGroup>
+</Project>

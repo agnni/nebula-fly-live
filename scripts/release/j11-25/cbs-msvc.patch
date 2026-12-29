@@ -1,0 +1,19 @@
+--- a/libavcodec/cbs.c
++++ b/libavcodec/cbs.c
+@@ -61,6 +61,7 @@
+ #if CBS_VP9
+     &CBS_FUNC(type_vp9),
+ #endif
++    NULL, /* Nebula Fly LIVE 2026-12-27: permit an empty CBS list on MSVC. */
+ };
+ 
+ const enum AVCodecID CBS_FUNC(all_codec_ids)[] = {
+@@ -105,7 +106,7 @@
+     int i;
+ 
+     type = NULL;
+-    for (i = 0; i < FF_ARRAY_ELEMS(cbs_type_table); i++) {
++    for (i = 0; cbs_type_table[i] != NULL; i++) {
+         if (cbs_type_table[i]->codec_id == codec_id) {
+             type = cbs_type_table[i];
+             break;

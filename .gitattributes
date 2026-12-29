@@ -1,0 +1,6 @@
+# Preserve the exact byte inputs declared by the release manifests.
+* -text
+*.tar.gz binary
+*.ico binary
+*.otf binary
+*.png binary

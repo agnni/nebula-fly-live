@@ -1,0 +1,654 @@
+<Window x:Class="NebulaRelay.Studio.StudioWindow" x:ClassModifier="internal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:NebulaRelay.Studio"
+        Title="Nebula Fly LIVE" Icon="Branding/NebulaFly.ico" Width="1400" Height="840" WindowStyle="None"
+        WindowStartupLocation="CenterScreen" Foreground="#F5F7F6"
+        FontFamily="{DynamicResource StudioFont}" FontSize="13" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+    <Window.Resources>
+        <ResourceDictionary Source="NebulaGlass.xaml"/>
+    </Window.Resources>
+    <Grid x:Name="Shell" Background="{StaticResource Deep}">
+    <Grid x:Name="Root" Background="{StaticResource Deep}">
+        <Grid.RowDefinitions>
+            <RowDefinition x:Name="HeaderRow" Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition x:Name="FooterRow" Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Border x:Name="HeaderSurface" Panel.ZIndex="1" Background="{DynamicResource GlassSurface}" BorderBrush="{DynamicResource GlassBorder}" BorderThickness="0,0,0,1">
+            <DockPanel Margin="16,8">
+                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,8,0">
+
+                    <StackPanel>
+                        <TextBlock x:Name="SourceTransport" Style="{StaticResource Muted}"/>
+                        <TextBlock Text="{DynamicResource V1DirectLinkStatus}" Style="{StaticResource Muted}"/>
+                    </StackPanel>
+                </StackPanel>
+                <WrapPanel HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <ComboBox x:Name="WorkspacePicker" Width="120" SelectionChanged="PreferencesChanged"
+                              ToolTip="{DynamicResource Workspace}" AutomationProperties.Name="{DynamicResource Workspace}">
+                        <ComboBoxItem Content="{DynamicResource Essential}"/><ComboBoxItem Content="{DynamicResource Studio}"/>
+                        <ComboBoxItem Content="{DynamicResource Engineering}"/>
+                    </ComboBox>
+                    <ComboBox x:Name="LayoutPicker" MinWidth="172" Margin="7,0,0,0" SelectionChanged="PreferencesChanged"
+                              ToolTip="{DynamicResource ViewLayout}" AutomationProperties.Name="{DynamicResource ViewLayout}">
+                        <ComboBoxItem Content="{DynamicResource BothMonitors}"/><ComboBoxItem Content="{DynamicResource Source}"/>
+                        <ComboBoxItem Content="{DynamicResource Program}"/>
+                    </ComboBox>
+                    <ComboBox x:Name="LanguagePicker" Width="58" Margin="7,0,0,0" SelectionChanged="PreferencesChanged"
+                              ToolTip="{DynamicResource Language}" AutomationProperties.Name="{DynamicResource Language}">
+                        <ComboBoxItem Content="ES"/><ComboBoxItem Content="EN"/>
+                    </ComboBox>
+                    <Button Content="{DynamicResource PanelToggle}" Margin="7,0,0,0" Click="TogglePanel" ToolTip="{DynamicResource PanelTip}"/>
+                    <Button x:Name="WelcomeButton" Content="{DynamicResource WelcomeReturn}" Margin="7,0,0,0" Click="OpenWelcome"
+                            ToolTip="{DynamicResource WelcomeReturnTip}" ToolTipService.ShowOnDisabled="True"/>
+                    <Button Content="{DynamicResource Settings}" Margin="7,0,0,0" Click="ShowSettings"/>
+                    <Button Content="{DynamicResource Help}" Margin="7,0,0,0" Click="ShowHelp"/>
+                </WrapPanel>
+            </DockPanel>
+        </Border>
+        <Grid x:Name="WorkArea" Grid.Row="1" Margin="17,13,17,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition x:Name="WorkGap" Width="10"/>
+                <ColumnDefinition x:Name="SideWidth" Width="288"/>
+            </Grid.ColumnDefinitions>
+            <Grid x:Name="Stage">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition x:Name="SourceColumn"/>
+                    <ColumnDefinition x:Name="MonitorGap" Width="10"/>
+                    <ColumnDefinition x:Name="ProgramColumn"/>
+                </Grid.ColumnDefinitions>
+                <Border x:Name="SourcePanel" Style="{StaticResource GlassPanel}" Padding="0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition x:Name="SourceHeaderRow" Height="43"/><RowDefinition/>
+                            <RowDefinition x:Name="SourceFooterRow" Height="68"/>
+                        </Grid.RowDefinitions>
+                        <DockPanel x:Name="SourceHeader" Margin="11,0">
+                            <Button x:Name="SourceClean" DockPanel.Dock="Right" Tag="Source" Content="{DynamicResource PolishClean}" Click="ToggleFullscreen"
+                                    ToolTip="{DynamicResource FullscreenSourceTip}" VerticalAlignment="Center"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                                <TextBlock Text="{DynamicResource Source}" Style="{StaticResource SectionTitle}"/>
+                                <TextBlock x:Name="GuideLabel" Grid.Column="1" Style="{StaticResource Muted}" Margin="7,0"
+                                           TextTrimming="CharacterEllipsis"/>
+                            </Grid>
+                        </DockPanel>
+                        <Grid x:Name="SourceViewport" Grid.Row="1" Background="Black">
+                            <local:VideoMonitor x:Name="SourceScreen" AutomationProperties.Name="{DynamicResource Source}"/>
+                            <local:FramingGuide x:Name="SourceGuide" Panel.ZIndex="1" IsHitTestVisible="False"/>
+                            <Border x:Name="SignalPlate08" Visibility="Collapsed" IsHitTestVisible="False"
+                                    Width="{Binding ActualWidth, ElementName=WaitOverlay}"
+                                    HorizontalAlignment="Center" VerticalAlignment="Center" Height="{Binding ActualHeight, ElementName=WaitOverlay}"
+                                    CornerRadius="18" Background="{DynamicResource Elevated}" BorderBrush="{DynamicResource Line}" BorderThickness="1"/>
+                            <StackPanel x:Name="WaitOverlay" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="330" Margin="14">
+                                <Border x:Name="SignalAccent08" Width="32" Height="2" CornerRadius="1" Margin="0,0,0,10"/>
+                                <TextBlock x:Name="SignalHeadline08" FontSize="11" FontWeight="SemiBold"
+                                           TextAlignment="Center" Margin="8,0,8,8" TextWrapping="Wrap"/>
+                                <Image x:Name="SignalMark07" Source="{StaticResource NebulaMark}" Width="60" Height="60" Margin="0,0,0,8" IsHitTestVisible="False"/>
+                                <TextBlock x:Name="WaitTitle" Margin="18,0" FontSize="21" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+                                <TextBlock x:Name="WaitDetail" Style="{StaticResource Muted}" TextAlignment="Center" TextWrapping="Wrap" Margin="18,6,18,0"/>
+                                <TextBlock x:Name="RecoveryCountdown" Visibility="Collapsed" FontSize="26" FontWeight="SemiBold"
+                                           Typography.NumeralAlignment="Tabular" TextAlignment="Center" Margin="0,8,0,0"/>
+                            </StackPanel>
+                            <Grid x:Name="AdaptivePane" Visibility="Collapsed" Background="Black">
+                                <Image x:Name="AdaptiveSourceImage" Stretch="Uniform"/>
+                                <Border VerticalAlignment="Top" HorizontalAlignment="Center" Background="#DD10161A" Padding="8,4">
+                                    <TextBlock x:Name="AdaptiveLabel08" Text="{DynamicResource AdaptiveUnverified}" Foreground="#FFF0B65A" TextWrapping="Wrap" TextAlignment="Center"/>
+                                </Border>
+                            </Grid>
+                        </Grid>
+                        <local:MetricGroup x:Name="SourceMetrics" Grid.Row="2">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="2*"/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                            <local:MetricTile x:Name="Raster" Label="{DynamicResource InputRaster}"/>
+                            <local:MetricTile x:Name="Fps" Grid.Column="1" Label="{DynamicResource PolishCopies}" Unit="FPS" ToolTip="{DynamicResource I05SourceFpsHelp}"/>
+                            <local:MetricTile x:Name="Bitrate" Grid.Column="2" Label="{DynamicResource Bitrate}" Unit="Mb/s"/>
+                        </local:MetricGroup>
+                    </Grid>
+                </Border>
+                <GridSplitter x:Name="MonitorSplitter" Grid.Column="1" Width="10" HorizontalAlignment="Stretch"
+                              ResizeDirection="Columns" ResizeBehavior="PreviousAndNext" Background="Transparent"
+                              AutomationProperties.Name="{DynamicResource ResizeMonitorsName}"/>
+                <Border x:Name="ProgramPanel" Grid.Column="2" Style="{StaticResource GlassPanel}" Padding="0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition x:Name="ProgramHeaderRow" Height="43"/><RowDefinition/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition x:Name="ProgramFooterRow" Height="68"/>
+                        </Grid.RowDefinitions>
+                        <DockPanel x:Name="ProgramHeader" Margin="11,0">
+                            <Button x:Name="ProgramClean" DockPanel.Dock="Right" Tag="Program" Content="{DynamicResource PolishClean}" Click="ToggleFullscreen"
+                                    ToolTip="{DynamicResource FullscreenProgramTip}" VerticalAlignment="Center"/>
+                            <Button x:Name="OutputViewToggle" DockPanel.Dock="Right" Click="ToggleOutputView"
+                                    VerticalAlignment="Center" Margin="0,0,6,0" Visibility="Collapsed"/>
+                            <TextBlock x:Name="ProgramTitle" Text="{DynamicResource Program}" Style="{StaticResource SectionTitle}" TextTrimming="CharacterEllipsis"/>
+                        </DockPanel>
+                        <Grid x:Name="ProgramViewport" Grid.Row="1" Background="Black">
+                            <local:VideoMonitor x:Name="ProgramScreen" AutomationProperties.Name="{DynamicResource Program}"/>
+                            <TextBlock x:Name="ProgramWait" Text="{DynamicResource AwaitSource}" Style="{StaticResource Muted}"
+                                       TextAlignment="Center" HorizontalAlignment="Center" Margin="12" TextWrapping="Wrap"/>
+                            <local:SafetyVisual x:Name="ProgramProtectionPattern" Visibility="Collapsed" IsHitTestVisible="False"/>
+                        </Grid>
+                        <ContentControl x:Name="OutputViewport" Grid.Row="1" Background="Black"
+                                        HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Visibility="Collapsed"/>
+                        <local:MetricGroup x:Name="ProgramMetrics" Grid.Row="3">
+                            <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="2*"/><ColumnDefinition Width="2*"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                            <local:MetricTile x:Name="ProgramRaster" Label="{DynamicResource ProductionRaster}"/>
+                            <local:MetricTile x:Name="CropStatus" Grid.Column="1" Label="{DynamicResource Framing}"/>
+                            <local:MetricTile x:Name="ProgramFps" Grid.Column="2" Label="{DynamicResource PolishCopies}" Unit="FPS" ToolTip="{DynamicResource I05ProgramFpsHelp}"/>
+                            <TextBlock x:Name="ProgramConfigured" Grid.Row="1" Grid.ColumnSpan="3" Visibility="Collapsed"
+                                       Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="4,2"/>
+                        </local:MetricGroup>
+                        <TextBlock x:Name="OutputViewportStatus" Grid.Row="3" Margin="11,4"
+                                   Style="{StaticResource Muted}" TextWrapping="Wrap" Visibility="Collapsed"/>
+                    </Grid>
+                </Border>
+            </Grid>
+            <GridSplitter x:Name="ConnectionSplitter" Grid.Column="1" Width="10" HorizontalAlignment="Stretch"
+                          ResizeDirection="Columns" ResizeBehavior="PreviousAndNext" Background="Transparent"
+                          DragCompleted="ResizePanel" AutomationProperties.Name="{DynamicResource ResizePanelName}"/>
+            <Border x:Name="Sidebar" Grid.Column="2" Style="{StaticResource GlassPanel}" Padding="11">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Top" Margin="0,0,0,9">
+                        <TextBlock Text="{DynamicResource Inspector}" Style="{StaticResource SectionTitle}" Margin="2,0,0,6"/>
+                        <UniformGrid x:Name="InspectorGrid" Rows="2" Columns="3">
+                            <Button x:Name="ConnectionTab" Style="{StaticResource InspectorNav}" Click="SelectConnectionTab"
+                                    ToolTip="{DynamicResource Connection}" AutomationProperties.Name="{DynamicResource Connection}">
+                                <StackPanel>
+                                    <Path Data="{StaticResource PolishIconConnection}" Style="{StaticResource ModuleIcon}"/>
+                                    <TextBlock Text="{DynamicResource Connection}" TextWrapping="Wrap" TextAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="FramingTab" Style="{StaticResource InspectorNav}" Click="SelectFramingTab"
+                                    ToolTip="{DynamicResource Framing}" AutomationProperties.Name="{DynamicResource Framing}">
+                                <StackPanel>
+                                    <Path Data="{StaticResource PolishIconFraming}" Style="{StaticResource ModuleIcon}"/>
+                                    <TextBlock Text="{DynamicResource Framing}" TextWrapping="Wrap" TextAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="OutputTab" Style="{StaticResource InspectorNav}" Click="OpenOutput"
+                                    ToolTip="{DynamicResource OutputTitle}" AutomationProperties.Name="{DynamicResource OutputTitle}">
+                                <StackPanel>
+                                    <Path Data="{StaticResource PolishIconOutput}" Style="{StaticResource ModuleIcon}"/>
+                                    <TextBlock Text="{DynamicResource OutputTitle}" TextWrapping="Wrap" TextAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="StrategicToolsTab" Visibility="Collapsed" IsEnabled="False" Style="{StaticResource InspectorNav}" Click="OpenStrategicTools"
+                                    ToolTip="{DynamicResource SprintColor}" AutomationProperties.Name="{DynamicResource SprintColor}">
+                                <StackPanel>
+                                    <Path Data="{StaticResource PolishIconColor}" Style="{StaticResource ModuleIcon}"/>
+                                    <TextBlock Text="{DynamicResource SprintColor}" TextWrapping="Wrap" TextAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="LensLabTab" Visibility="Collapsed" IsEnabled="False" Style="{StaticResource InspectorNav}" Click="OpenLensLab"
+                                    ToolTip="{DynamicResource SprintLens}" AutomationProperties.Name="{DynamicResource SprintLens}">
+                                <StackPanel>
+                                    <Path Data="{StaticResource PolishIconLens}" Style="{StaticResource ModuleIcon}"/>
+                                    <TextBlock Text="{DynamicResource SprintLens}" TextWrapping="Wrap" TextAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="MotionLabTab" Visibility="Collapsed" IsEnabled="False" Style="{StaticResource InspectorNav}" Click="OpenMotionLab"
+                                    ToolTip="{DynamicResource SprintMotion}" AutomationProperties.Name="{DynamicResource SprintMotion}">
+                                <StackPanel>
+                                    <Path Data="{StaticResource PolishIconMotion}" Style="{StaticResource ModuleIcon}"/>
+                                    <TextBlock Text="{DynamicResource SprintMotion}" TextWrapping="Wrap" TextAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="RecorderTab" Style="{StaticResource InspectorNav}" Click="OpenRecorderLab"
+                                    ToolTip="{DynamicResource SprintRecord}" AutomationProperties.Name="{DynamicResource SprintRecord}">
+                                <StackPanel>
+                                    <Path Data="{StaticResource PolishIconRecorder}" Style="{StaticResource ModuleIcon}"/>
+                                    <TextBlock Text="{DynamicResource SprintRecord}" TextWrapping="Wrap" TextAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="StreamingTab" Style="{StaticResource InspectorNav}" Click="OpenStreamingLab"
+                                    ToolTip="{DynamicResource I04Streaming}" AutomationProperties.Name="{DynamicResource I04Streaming}">
+                                <StackPanel>
+                                    <Path Data="{StaticResource PolishIconStreaming}" Style="{StaticResource ModuleIcon}"/>
+                                    <TextBlock Text="{DynamicResource I04Streaming}" TextWrapping="Wrap" TextAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="SettingsTab" Style="{StaticResource InspectorNav}" Click="ShowSettings"
+                                    ToolTip="{DynamicResource Settings}" AutomationProperties.Name="{DynamicResource Settings}">
+                                <StackPanel>
+                                    <Path Data="{StaticResource PolishIconSettings}" Style="{StaticResource ModuleIcon}"/>
+                                    <TextBlock Text="{DynamicResource Settings}" TextWrapping="Wrap" TextAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                        </UniformGrid>
+                        <WrapPanel Margin="2,3,0,0">
+                            <Button x:Name="HelpTab" Style="{StaticResource InspectorNav}" Click="ShowHelp" Content="{DynamicResource Help}"/>
+                            <Button x:Name="FeedbackTab" Style="{StaticResource InspectorNav}" Click="OpenFeedback" Content="{DynamicResource FeedbackShort}"/>
+                        </WrapPanel>
+                    </StackPanel>
+                    <ScrollViewer x:Name="SidebarScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <ScrollViewer.Resources>
+                        <ResourceDictionary Source="InspectorScroll.xaml"/>
+                    </ScrollViewer.Resources>
+                    <Grid>
+                    <StackPanel x:Name="StrategicTools" Visibility="Collapsed"/>
+                    <StackPanel x:Name="ColorLab" Visibility="Collapsed" Margin="0,0,4,0"/>
+                    <StackPanel x:Name="LensLab" Visibility="Collapsed" Margin="0,0,4,0"/>
+                    <StackPanel x:Name="MotionLab" Visibility="Collapsed" Margin="0,0,4,0"/>
+                    <StackPanel x:Name="RecorderLab" Visibility="Collapsed" Margin="0,0,4,0">
+                        <Button x:Name="Record20" Content="{DynamicResource RecLabel}" Click="Route20" Margin="0,2,5,2" IsEnabled="False" ToolTip="{DynamicResource Movie20}"/>
+                        <Button x:Name="SavedMovieLink" Visibility="Collapsed" Click="OpenSavedFolder"
+                                        AutomationProperties.LiveSetting="Polite" Margin="0,2,5,2"/>
+                    </StackPanel>
+                    <StackPanel x:Name="StreamingLab" Visibility="Collapsed" Margin="0,0,4,0">
+                        <ComboBox x:Name="AdapterPicker34" HorizontalContentAlignment="Stretch" SelectedIndex="0" Margin="0,2,5,2"
+                                    ToolTip="{DynamicResource Choose34}" AutomationProperties.Name="{DynamicResource Adapter34}">
+                                    <ComboBoxItem Content="{DynamicResource Adapter34}" IsEnabled="False"/>
+                                </ComboBox>
+                        <Button x:Name="Share20" Content="{DynamicResource VideoLink}" Click="Route20" Margin="0,2,5,2" IsEnabled="False" ToolTip="{DynamicResource Sender20}"/>
+                        <TextBlock x:Name="Status34" Style="{StaticResource Muted}" TextWrapping="Wrap"
+                                    AutomationProperties.LiveSetting="Polite"/>
+                        <TextBlock x:Name="SenderLabel34" TextWrapping="Wrap" Margin="0,6,0,4"/>
+                        <Expander x:Name="ObsGuide" Header="{DynamicResource ConnectObs}" Style="{StaticResource InspectorSection}" IsExpanded="False">
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource ObsOne}" TextWrapping="Wrap"/>
+                                <Button Content="{DynamicResource ObsDownload}" Click="PluginPage" Margin="0,6,0,0" ToolTip="https://github.com/Off-World-Live/obs-spout2-plugin/releases"/>
+                                <TextBlock x:Name="PluginUrl" TextWrapping="Wrap" Style="{StaticResource Muted}"/>
+                                <TextBlock Text="{DynamicResource ObsTwo}" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                                <TextBlock Text="{DynamicResource ObsThree}" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                                <TextBlock Text="{DynamicResource ObsFour}" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                                <TextBlock Text="{DynamicResource ObsFive}" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                                <TextBlock Text="{DynamicResource ObsCheck}" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                            </StackPanel>
+                        </Expander>
+                    </StackPanel>
+                    <StackPanel x:Name="ConnectionControls">
+                        <DockPanel>
+                            <Ellipse x:Name="SignalDot" DockPanel.Dock="Right" Width="7" Height="7" Fill="{StaticResource Soft}" Margin="0,0,3,0"/>
+                            <TextBlock Text="{DynamicResource PolishInput}" Style="{StaticResource SectionTitle}"/>
+                        </DockPanel>
+                        <TextBlock x:Name="DeviceName" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,5,0,0"/>
+                        <TextBlock x:Name="DeviceAddress" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,2,0,5"/>
+                        <ComboBox x:Name="EnginePicker" SelectionChanged="PreferencesChanged" ToolTip="{DynamicResource Engine}"
+                                  AutomationProperties.Name="{DynamicResource Engine}">
+                            <ComboBoxItem Content="{DynamicResource NativeEngine}" ToolTip="{DynamicResource NativeHelp}"/>
+                            <ComboBoxItem Content="{DynamicResource LegacyEngine}" ToolTip="{DynamicResource LegacyHelp}"/>
+                            <ComboBoxItem Content="Advanced" ToolTip="{DynamicResource AdvancedHelp}"/>
+                            <ComboBoxItem x:Name="Native40Option" Content="{DynamicResource Native40Engine}" ToolTip="{DynamicResource Native40Help}" Visibility="Collapsed"/>
+                            <ComboBoxItem x:Name="Native80Option" Content="{DynamicResource Native80Engine}" ToolTip="{DynamicResource Native80Help}" Visibility="Collapsed"/>
+                        </ComboBox>
+                        <Button x:Name="DetectButton" Content="{DynamicResource Detect}" Margin="0,5,0,0" Click="DetectAdapter"/>
+                        <StackPanel x:Name="PassivePanel" Visibility="Collapsed" Margin="0,6,0,0">
+                            <Button x:Name="PassiveConnectionButton" Style="{StaticResource ConnectionButton}"
+                                    Click="InspectPassiveIntent" PreviewMouseLeftButtonDown="ConnectionMouseDown"
+                                    PreviewKeyDown="RejectRepeatedRecoveryKey" Content="{DynamicResource PassiveConnect}"/>
+                            <TextBlock x:Name="PassiveConnectionHint" Style="{StaticResource Muted}" TextWrapping="Wrap"
+                                       Margin="0,4,0,0" AutomationProperties.LiveSetting="Polite"/>
+                            <TextBlock x:Name="PassiveManualCaption" Text="{DynamicResource PassiveEngineering}" Style="{StaticResource Muted}"
+                                       Margin="0,7,0,0"/>
+                        </StackPanel>
+                        <Button x:Name="ConnectButton" Style="{StaticResource ConnectionButton}" Margin="0,6,0,0"
+                                Click="ConnectClick" PreviewMouseLeftButtonDown="ConnectionMouseDown"/>
+                        <TextBlock x:Name="SmartConnectionHint" Visibility="Collapsed" Margin="0,5,0,0"
+                                   Style="{StaticResource Muted}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+                        <Button x:Name="SmartCancelButton" Content="{DynamicResource SmartCancel}" Visibility="Collapsed"
+                                Margin="0,4,0,0" Click="CancelSmartConnection"/>
+                        <StackPanel x:Name="StandbyLabControls" Visibility="Collapsed" Margin="0,6,0,0">
+                            <Button x:Name="StandbyEnter" Content="{DynamicResource StandbyEnter}" Click="EnterProductionStandby">
+                                <Button.ContentTemplate><DataTemplate><TextBlock Text="{Binding}" TextWrapping="Wrap"/></DataTemplate></Button.ContentTemplate>
+                            </Button>
+                            <Button x:Name="StandbyStart" Content="{DynamicResource StandbyStart}" Click="StartFromProductionStandby"/>
+                            <TextBlock x:Name="StandbyStatus" Style="{StaticResource Muted}" TextWrapping="Wrap"
+                                       Margin="0,4,0,0" AutomationProperties.LiveSetting="Polite"/>
+                            <TextBlock x:Name="ProductionConfigText" Visibility="Collapsed" Style="{StaticResource Muted}"
+                                       TextWrapping="Wrap" Margin="0,4,0,0"/>
+                        </StackPanel>
+                        <StackPanel x:Name="LiveViewAssistPanel" Visibility="Collapsed" Margin="0,6,0,0">
+                            <TextBlock x:Name="LiveViewAssistText" Style="{StaticResource Muted}" TextWrapping="Wrap"/>
+                            <Button x:Name="LiveViewMarkButton" Click="MarkLiveView" Margin="0,4,0,0"/>
+                        </StackPanel>
+                        <TextBlock x:Name="EngineHint" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,5,0,0"/>
+                        <TextBlock Text="{DynamicResource PolishHealth}" Style="{StaticResource SectionTitle}" Margin="0,10,0,2"/>
+                        <local:MetricGroup Margin="0,2,0,0">
+                            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                            <local:MetricTile x:Name="PacketCount" Label="{DynamicResource TelemetryPackets}"/>
+                            <local:MetricTile x:Name="DecodedCount" Grid.Column="1" Label="{DynamicResource TelemetryFrames}"/>
+                        </local:MetricGroup>
+                        <local:SignalPipeline x:Name="ConnectionPipeline" Margin="0,7,0,0">
+                            <local:StatusIndicator x:Name="CommunicationStatus" Label="{DynamicResource Communication}"/>
+                            <local:StatusIndicator x:Name="ReceiveStatus" Label="{DynamicResource TelemetryReceive}"/>
+                            <local:StatusIndicator x:Name="AssemblyStatus" Label="{DynamicResource TelemetryAssembly}"/>
+                            <local:StatusIndicator x:Name="DecodeStatus" Label="{DynamicResource SignalDecode}"/>
+                            <local:StatusIndicator x:Name="PresentationStatus" Label="{DynamicResource SignalPresentation}"/>
+                        </local:SignalPipeline>
+                        <StackPanel x:Name="DiagnosticRows" Visibility="Collapsed">
+                            <local:SignalPipeline>
+                                <local:StatusIndicator x:Name="PublicationStatus" Label="{DynamicResource DiagnosticPublication}"/>
+                                <local:StatusIndicator x:Name="AccessStatus" Label="{DynamicResource DiagnosticAccess}"/>
+                                <local:StatusIndicator x:Name="ReferenceStatus" Label="{DynamicResource DiagnosticReferences}"/>
+                                <local:StatusIndicator x:Name="ProgramProtectionStatus" Label="{DynamicResource DiagnosticProgram}"/>
+                            </local:SignalPipeline>
+                            <TextBlock x:Name="TransportRate" Style="{StaticResource Muted}" TextWrapping="Wrap"/>
+                            <TextBlock x:Name="PayloadRate" Style="{StaticResource Muted}" TextWrapping="Wrap"/>
+                        </StackPanel>
+                        <Expander Header="{DynamicResource PolishOutput}" Style="{StaticResource InspectorSection}">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Text, ElementName=OutputFooter, Mode=OneWay}" TextWrapping="Wrap"/>
+                                <TextBlock Text="{DynamicResource PolishOutputHelp}" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </Expander>
+                        <StackPanel x:Name="EngineeringPanel" Visibility="Collapsed" Margin="0,5,0,0">
+                            <local:TechnicalDetail x:Name="LinkDetails" Header="{DynamicResource TechnicalDetails}">
+                                <StackPanel>
+                                    <TextBlock x:Name="TechnicalEvent" Style="{StaticResource Muted}" TextWrapping="Wrap"/>
+                                    <TextBlock x:Name="Generation" Style="{StaticResource Muted}" TextWrapping="Wrap"/>
+                                    <TextBlock x:Name="DecodedRasterText" Visibility="Collapsed"
+                                               Style="{StaticResource Muted}" TextWrapping="Wrap"/>
+                                    <StackPanel x:Name="ProtocolMarks" Visibility="Collapsed" Margin="0,4,0,0">
+                                        <TextBlock Text="{DynamicResource ReceptionMarksHelp}" Style="{StaticResource Muted}" TextWrapping="Wrap"/>
+                                        <WrapPanel>
+                                            <Button Content="{DynamicResource MarkLiveViewOff}" Tag="off" Click="MarkProtocol"/>
+                                            <Button Content="{DynamicResource MarkLiveViewOn}" Tag="on" Click="MarkProtocol"/>
+                                        </WrapPanel>
+                                    </StackPanel>
+                                    <TextBlock x:Name="DiagnosticFrameCounts" Style="{StaticResource Muted}" TextWrapping="Wrap"/>
+                                    <TextBlock x:Name="SignalDetails" Style="{StaticResource Muted}" TextWrapping="Wrap"/>
+                                    <local:TechnicalDetail Header="{DynamicResource TelemetryRawDetail}">
+                                        <TextBlock x:Name="TechnicalRaw" Style="{StaticResource Muted}" TextWrapping="Wrap"/>
+                                    </local:TechnicalDetail>
+                                </StackPanel>
+                            </local:TechnicalDetail>
+                            <Button x:Name="GogglesCameraReturnButton" Visibility="Collapsed" Margin="0,4,0,0"
+                                    Content="{DynamicResource R1GogglesCamera}" Click="ConfirmGogglesCamera"
+                                    ToolTip="{DynamicResource R1GogglesCameraHelp}">
+                <Button.ContentTemplate><DataTemplate><TextBlock Text="{Binding}" TextWrapping="Wrap"/></DataTemplate></Button.ContentTemplate>
+            </Button>
+                            <TextBlock x:Name="R1Status" Visibility="Collapsed" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+                            <Button x:Name="SubscriptionProbeButton" Visibility="Collapsed" Margin="0,4,0,0"
+                                    Click="RunSubscriptionProbe" ToolTip="{DynamicResource SubscriptionProbeHelp}">
+                                <Button.ContentTemplate><DataTemplate><TextBlock Text="{Binding}" TextWrapping="Wrap"/></DataTemplate></Button.ContentTemplate>
+                            </Button>
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel x:Name="FramingControls" Visibility="Collapsed">
+                        <DockPanel>
+                            <Button DockPanel.Dock="Right" Content="{DynamicResource Reset}" Click="ResetFraming" ToolTip="{DynamicResource ResetFramingTip}"/>
+                            <TextBlock Text="{DynamicResource Framing}" Style="{StaticResource SectionTitle}"/>
+                        </DockPanel>
+                        <TextBlock Text="{DynamicResource FramingMode}" Style="{StaticResource Muted}" Margin="0,6,0,2"/>
+                        <ComboBox x:Name="FramingPicker" SelectionChanged="FramingChanged" AutomationProperties.Name="{DynamicResource FramingMode}">
+                            <ComboBoxItem Content="{DynamicResource P0Native}"/>
+                            <ComboBoxItem Content="Fit"/>
+                            <ComboBoxItem Content="{DynamicResource CropMode}"/>
+                            <ComboBoxItem Visibility="Collapsed" IsEnabled="False"/>
+                            <ComboBoxItem Content="{DynamicResource CustomMode}"/>
+                        </ComboBox>
+                        <TextBlock x:Name="SourceFormatInfo" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,8,0,2"/>
+                        <TextBlock Text="{DynamicResource Format}" Style="{StaticResource Muted}" Margin="0,4,0,2"/>
+                        <ComboBox x:Name="FormatPicker" SelectionChanged="FramingChanged" AutomationProperties.Name="{DynamicResource Format}">
+                            <ComboBoxItem Content="{DynamicResource P0Native}"/><ComboBoxItem Content="4:3 · 1440 × 1080"/>
+                            <ComboBoxItem Content="16:9 · 1920 × 1080"/><ComboBoxItem Content="9:16 · 1080 × 1920"/>
+                        </ComboBox>
+                        <StackPanel x:Name="PositionOptions" Margin="0,6,0,0">
+                            <StackPanel Margin="0,2,0,0">
+                                <TextBlock Text="{DynamicResource PositionX}" Style="{StaticResource Muted}" Margin="0,3,0,3" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                                <DockPanel>
+                                    <Button DockPanel.Dock="Right" Content="↺" MinWidth="30" Padding="0" Margin="4,0,0,0" Click="ResetPolishFraming" ToolTip="{DynamicResource I04Reset}" AutomationProperties.Name="{DynamicResource I04Reset}" Tag="{Binding ElementName=PanX}"/>
+                                    <TextBox DockPanel.Dock="Right" Style="{StaticResource NumericField}" PreviewKeyDown="CommitNumber"
+                                         AutomationProperties.Name="{DynamicResource PositionX}" ToolTip="{DynamicResource NumericHelp}"
+                                         Text="{Binding Value, ElementName=PanX, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat=F2}"/>
+                                    <Slider x:Name="PanX" Minimum="-1" Maximum="1" TickFrequency=".05" ValueChanged="FramingChanged" AutomationProperties.Name="{DynamicResource PositionX}" MinHeight="22"/>
+                                </DockPanel>
+                            </StackPanel>
+                            <StackPanel Margin="0,2,0,0">
+                                <TextBlock Text="{DynamicResource PositionY}" Style="{StaticResource Muted}" Margin="0,3,0,3" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                                <DockPanel>
+                                    <Button DockPanel.Dock="Right" Content="↺" MinWidth="30" Padding="0" Margin="4,0,0,0" Click="ResetPolishFraming" ToolTip="{DynamicResource I04Reset}" AutomationProperties.Name="{DynamicResource I04Reset}" Tag="{Binding ElementName=PanY}"/>
+                                    <TextBox DockPanel.Dock="Right" Style="{StaticResource NumericField}" PreviewKeyDown="CommitNumber"
+                                         AutomationProperties.Name="{DynamicResource PositionY}" ToolTip="{DynamicResource NumericHelp}"
+                                         Text="{Binding Value, ElementName=PanY, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat=F2}"/>
+                                    <Slider x:Name="PanY" Minimum="-1" Maximum="1" TickFrequency=".05" ValueChanged="FramingChanged" AutomationProperties.Name="{DynamicResource PositionY}" MinHeight="22"/>
+                                </DockPanel>
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel x:Name="CustomOptions" Margin="0,4,0,0">
+                            <StackPanel Margin="0,2,0,0">
+                                <TextBlock Text="{DynamicResource Zoom}" Style="{StaticResource Muted}" Margin="0,3,0,3" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                                <DockPanel>
+                                    <Button DockPanel.Dock="Right" Content="↺" MinWidth="30" Padding="0" Margin="4,0,0,0" Click="ResetPolishFraming" ToolTip="{DynamicResource I04Reset}" AutomationProperties.Name="{DynamicResource I04Reset}" Tag="{Binding ElementName=Zoom}"/>
+                                    <TextBox DockPanel.Dock="Right" Style="{StaticResource NumericField}" PreviewKeyDown="CommitNumber"
+                                         AutomationProperties.Name="{DynamicResource Zoom}" ToolTip="{DynamicResource NumericHelp}"
+                                         Text="{Binding Value, ElementName=Zoom, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat=F2}"/>
+                                    <Slider x:Name="Zoom" Minimum="1" Maximum="4" ValueChanged="FramingChanged" AutomationProperties.Name="{DynamicResource Zoom}" MinHeight="22"/>
+                                </DockPanel>
+                            </StackPanel>
+                            <StackPanel x:Name="CustomScale4">
+                            <StackPanel Margin="0,2,0,0">
+                                <TextBlock Text="{DynamicResource ScaleX}" Style="{StaticResource Muted}" Margin="0,3,0,3" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                                <DockPanel>
+                                    <Button DockPanel.Dock="Right" Content="↺" MinWidth="30" Padding="0" Margin="4,0,0,0" Click="ResetPolishFraming" ToolTip="{DynamicResource I04Reset}" AutomationProperties.Name="{DynamicResource I04Reset}" Tag="{Binding ElementName=ScaleX}"/>
+                                    <TextBox DockPanel.Dock="Right" Style="{StaticResource NumericField}" PreviewKeyDown="CommitNumber"
+                                         AutomationProperties.Name="{DynamicResource ScaleX}" ToolTip="{DynamicResource NumericHelp}"
+                                         Text="{Binding Value, ElementName=ScaleX, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat=F2}"/>
+                                    <Slider x:Name="ScaleX" Minimum=".5" Maximum="2" ValueChanged="FramingChanged" AutomationProperties.Name="{DynamicResource ScaleX}" MinHeight="22"/>
+                                </DockPanel>
+                            </StackPanel>
+                            <StackPanel Margin="0,2,0,0">
+                                <TextBlock Text="{DynamicResource ScaleY}" Style="{StaticResource Muted}" Margin="0,3,0,3" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                                <DockPanel>
+                                    <Button DockPanel.Dock="Right" Content="↺" MinWidth="30" Padding="0" Margin="4,0,0,0" Click="ResetPolishFraming" ToolTip="{DynamicResource I04Reset}" AutomationProperties.Name="{DynamicResource I04Reset}" Tag="{Binding ElementName=ScaleY}"/>
+                                    <TextBox DockPanel.Dock="Right" Style="{StaticResource NumericField}" PreviewKeyDown="CommitNumber"
+                                         AutomationProperties.Name="{DynamicResource ScaleY}" ToolTip="{DynamicResource NumericHelp}"
+                                         Text="{Binding Value, ElementName=ScaleY, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat=F2}"/>
+                                    <Slider x:Name="ScaleY" Minimum=".5" Maximum="2" ValueChanged="FramingChanged" AutomationProperties.Name="{DynamicResource ScaleY}" MinHeight="22"/>
+                                </DockPanel>
+                            </StackPanel>
+                            <CheckBox x:Name="LockAspect" Content="{DynamicResource LockAspect}" Margin="0,5,0,0" Click="FramingChanged"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <CheckBox x:Name="GuideEnabled" Content="{DynamicResource GuideEnabled}" Click="GuideChanged" Margin="0,8,0,4"/>
+                        <CheckBox x:Name="GuideShade" Content="{DynamicResource GuideShade}" Click="GuideChanged" Margin="0,0,0,4"/>
+                    </StackPanel>
+                    <ContentControl x:Name="OutputControls" Visibility="Collapsed" HorizontalContentAlignment="Stretch">
+                        <StackPanel x:Name="ManualProgramControls" Margin="0,2,5,2">
+                            <ComboBox x:Name="ProgramProtectionPicker" SelectedIndex="0" Visibility="Collapsed" SelectionChanged="ProgramPatternChanged"
+                                          AutomationProperties.Name="{DynamicResource ProgramProtectionPatternName}" Margin="0,0,6,4">
+                                    <ComboBoxItem Content="{DynamicResource OutputBlack}"/>
+                                    <ComboBoxItem Content="{DynamicResource OutputStandby}"/>
+                                    <ComboBoxItem Content="{DynamicResource OutputBars}"/>
+                                </ComboBox>
+                            <Button x:Name="ProtectProgramButton" Content="{DynamicResource ProtectProgram}" Click="ProtectProgram"
+                                        ToolTip="{DynamicResource P0Keys}" Margin="0,0,6,4"/>
+                            <CheckBox x:Name="ContinuityChoice" Margin="0,2,0,3" Visibility="Collapsed"
+                                      AutomationProperties.Name="{DynamicResource P0Continuity}">
+                                <TextBlock TextWrapping="Wrap" Text="{DynamicResource P0Continuity}"/>
+                            </CheckBox>
+                            <TextBlock Text="{DynamicResource AutoDetail4}" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,4,8"/>
+                            <Button x:Name="ConfirmCameraButton" Content="{DynamicResource ConfirmCamera}" Click="ConfirmCamera"
+                                        ToolTip="{DynamicResource ConfirmCameraHelp}" Margin="0,0,6,4"/>
+                            <Button x:Name="ResumeProgramButton" Content="{DynamicResource ResumeProgram}"
+                        Click="ResumeProgram" ToolTip="{DynamicResource ResumeProgramHelp}" Margin="8,0" Visibility="Collapsed"/>
+                            <TextBlock x:Name="SignalReadinessText" Style="{StaticResource Muted}" TextWrapping="Wrap"
+                                       AutomationProperties.LiveSetting="Polite"/>
+                            <TextBlock x:Name="Issue20" TextWrapping="Wrap" Foreground="#FFC776" AutomationProperties.LiveSetting="Assertive"/>
+                            <Button x:Name="Monitor20" Content="HDMI" Click="Route20" Margin="0,2,5,2" IsEnabled="False" ToolTip="{DynamicResource P0Display}"/>
+                        </StackPanel>
+                    </ContentControl>
+                    <StackPanel x:Name="SettingsControls" Visibility="Collapsed">
+                        <StackPanel x:Name="VideoEngineSettings"/>
+                        <CheckBox x:Name="RecoveryCountdownToggle" Content="{DynamicResource ReceptionCountdownSetting}"
+                                  Click="RecoveryCountdownSetting" Visibility="Collapsed" Margin="0,0,0,6"/>
+                        <TextBlock Text="{DynamicResource Settings}" Style="{StaticResource SectionTitle}"/>
+                        <Expander Header="{DynamicResource GraphicsProfile}" Style="{StaticResource InspectorSection}" IsExpanded="True">
+                            <StackPanel Margin="4,6">
+                                <ComboBox x:Name="GraphicsPicker" SelectionChanged="InspectorPreferencesChanged" AutomationProperties.Name="{DynamicResource GraphicsProfile}">
+                                    <ComboBoxItem Content="{DynamicResource GlassBalanced}"/><ComboBoxItem Content="{DynamicResource GlassUltra}"/>
+                                    <ComboBoxItem Content="{DynamicResource Performance}"/>
+                                </ComboBox>
+                                <CheckBox x:Name="ReduceMotionToggle" Content="{DynamicResource ReduceMotion}" Click="InspectorPreferencesChanged" Margin="0,9,0,0"/>
+                            </StackPanel>
+                        </Expander>
+                        <Expander Header="{DynamicResource LaunchSection}" Style="{StaticResource InspectorSection}" IsExpanded="True">
+                            <StackPanel Margin="4,6">
+                                <ComboBox x:Name="StartupPicker" SelectionChanged="InspectorPreferencesChanged" AutomationProperties.Name="{DynamicResource LaunchSection}">
+                                    <ComboBoxItem Content="{DynamicResource StartupWelcome}"/>
+                                    <ComboBoxItem Content="{DynamicResource StartupStudio}"/>
+                                    <ComboBoxItem Content="{DynamicResource StartupLast}"/>
+                                </ComboBox>
+                                <TextBlock Text="{DynamicResource LaunchHelp}" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                            </StackPanel>
+                        </Expander>
+                        <Expander x:Name="DiagnosticExpander" Header="{DynamicResource DiagnosticPaths}" Style="{StaticResource InspectorSection}">
+                            <TextBlock x:Name="DiagnosticPathsText" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="4,6"/>
+                        </Expander>
+                    </StackPanel>
+                    <StackPanel x:Name="HelpControls" Visibility="Collapsed">
+                        <TextBlock Text="{DynamicResource FinalHelpTitle}" Style="{StaticResource SectionTitle}"/>
+                        <TextBlock Text="{DynamicResource FinalOffline}" Style="{StaticResource Muted}" TextWrapping="Wrap"/>
+                        <Expander x:Name="HelpFirst" Style="{StaticResource InspectorSection}"
+                                  Header="{DynamicResource FinalHelpFirst}" IsExpanded="True">
+                            <Expander.HeaderTemplate>
+                                <DataTemplate><DockPanel>
+                                    <Path DockPanel.Dock="Left" Data="{StaticResource PolishIconConnection}" Width="14" Height="14"
+                                          Stretch="Uniform" StrokeThickness="1.4" Stroke="{DynamicResource Soft}" Margin="0,0,7,0"/>
+                                    <TextBlock Text="{Binding}" TextWrapping="Wrap"/>
+                                </DockPanel></DataTemplate>
+                            </Expander.HeaderTemplate>
+                            <TextBlock Text="{DynamicResource FinalHelpFirstBody}" TextWrapping="Wrap" Margin="4,5"/>
+                        </Expander>
+                        <Expander x:Name="HelpLink" Style="{StaticResource InspectorSection}"
+                                  Header="{DynamicResource FinalHelpLink}" IsExpanded="False">
+                            <Expander.HeaderTemplate>
+                                <DataTemplate><DockPanel>
+                                    <Path DockPanel.Dock="Left" Data="{StaticResource PolishIconConnection}" Width="14" Height="14"
+                                          Stretch="Uniform" StrokeThickness="1.4" Stroke="{DynamicResource Soft}" Margin="0,0,7,0"/>
+                                    <TextBlock Text="{Binding}" TextWrapping="Wrap"/>
+                                </DockPanel></DataTemplate>
+                            </Expander.HeaderTemplate>
+                            <TextBlock Text="{DynamicResource FinalHelpLinkBody}" TextWrapping="Wrap" Margin="4,5"/>
+                        </Expander>
+                        <Expander x:Name="HelpViews" Style="{StaticResource InspectorSection}"
+                                  Header="{DynamicResource FinalHelpViews}" IsExpanded="False">
+                            <Expander.HeaderTemplate>
+                                <DataTemplate><DockPanel>
+                                    <Path DockPanel.Dock="Left" Data="{StaticResource PolishIconOutput}" Width="14" Height="14"
+                                          Stretch="Uniform" StrokeThickness="1.4" Stroke="{DynamicResource Soft}" Margin="0,0,7,0"/>
+                                    <TextBlock Text="{Binding}" TextWrapping="Wrap"/>
+                                </DockPanel></DataTemplate>
+                            </Expander.HeaderTemplate>
+                            <TextBlock Text="{DynamicResource FinalHelpViewsBody}" TextWrapping="Wrap" Margin="4,5"/>
+                        </Expander>
+                        <Expander x:Name="HelpFraming" Style="{StaticResource InspectorSection}"
+                                  Header="{DynamicResource FinalHelpFraming}" IsExpanded="False">
+                            <Expander.HeaderTemplate>
+                                <DataTemplate><DockPanel>
+                                    <Path DockPanel.Dock="Left" Data="{StaticResource PolishIconFraming}" Width="14" Height="14"
+                                          Stretch="Uniform" StrokeThickness="1.4" Stroke="{DynamicResource Soft}" Margin="0,0,7,0"/>
+                                    <TextBlock Text="{Binding}" TextWrapping="Wrap"/>
+                                </DockPanel></DataTemplate>
+                            </Expander.HeaderTemplate>
+                            <TextBlock Text="{DynamicResource FinalHelpFramingBody}" TextWrapping="Wrap" Margin="4,5"/>
+                        </Expander>
+                        <Expander x:Name="HelpColor" Style="{StaticResource InspectorSection}"
+                                  Header="{DynamicResource FinalHelpColor}" IsExpanded="False">
+                            <Expander.HeaderTemplate>
+                                <DataTemplate><DockPanel>
+                                    <Path DockPanel.Dock="Left" Data="{StaticResource PolishIconColor}" Width="14" Height="14"
+                                          Stretch="Uniform" StrokeThickness="1.4" Stroke="{DynamicResource Soft}" Margin="0,0,7,0"/>
+                                    <TextBlock Text="{Binding}" TextWrapping="Wrap"/>
+                                </DockPanel></DataTemplate>
+                            </Expander.HeaderTemplate>
+                            <TextBlock Text="{DynamicResource FinalHelpColorBody}" TextWrapping="Wrap" Margin="4,5"/>
+                        </Expander>
+                        <Expander x:Name="HelpLens" Style="{StaticResource InspectorSection}"
+                                  Header="{DynamicResource FinalHelpLens}" IsExpanded="False">
+                            <Expander.HeaderTemplate>
+                                <DataTemplate><DockPanel>
+                                    <Path DockPanel.Dock="Left" Data="{StaticResource PolishIconLens}" Width="14" Height="14"
+                                          Stretch="Uniform" StrokeThickness="1.4" Stroke="{DynamicResource Soft}" Margin="0,0,7,0"/>
+                                    <TextBlock Text="{Binding}" TextWrapping="Wrap"/>
+                                </DockPanel></DataTemplate>
+                            </Expander.HeaderTemplate>
+                            <TextBlock Text="{DynamicResource FinalHelpLensBody}" TextWrapping="Wrap" Margin="4,5"/>
+                        </Expander>
+                        <Expander x:Name="HelpMotion" Style="{StaticResource InspectorSection}"
+                                  Header="{DynamicResource FinalHelpMotion}" IsExpanded="False">
+                            <Expander.HeaderTemplate>
+                                <DataTemplate><DockPanel>
+                                    <Path DockPanel.Dock="Left" Data="{StaticResource PolishIconMotion}" Width="14" Height="14"
+                                          Stretch="Uniform" StrokeThickness="1.4" Stroke="{DynamicResource Soft}" Margin="0,0,7,0"/>
+                                    <TextBlock Text="{Binding}" TextWrapping="Wrap"/>
+                                </DockPanel></DataTemplate>
+                            </Expander.HeaderTemplate>
+                            <TextBlock Text="{DynamicResource FinalHelpMotionBody}" TextWrapping="Wrap" Margin="4,5"/>
+                        </Expander>
+                        <Expander x:Name="HelpRecord" Style="{StaticResource InspectorSection}"
+                                  Header="{DynamicResource FinalHelpRecord}" IsExpanded="False">
+                            <Expander.HeaderTemplate>
+                                <DataTemplate><DockPanel>
+                                    <Path DockPanel.Dock="Left" Data="{StaticResource PolishIconRecorder}" Width="14" Height="14"
+                                          Stretch="Uniform" StrokeThickness="1.4" Stroke="{DynamicResource Soft}" Margin="0,0,7,0"/>
+                                    <TextBlock Text="{Binding}" TextWrapping="Wrap"/>
+                                </DockPanel></DataTemplate>
+                            </Expander.HeaderTemplate>
+                            <TextBlock Text="{DynamicResource FinalHelpRecordBody}" TextWrapping="Wrap" Margin="4,5"/>
+                        </Expander>
+                        <Expander x:Name="HelpDiagnostics" Style="{StaticResource InspectorSection}"
+                                  Header="{DynamicResource FinalHelpDiagnostics}" IsExpanded="False">
+                            <Expander.HeaderTemplate>
+                                <DataTemplate><DockPanel>
+                                    <Path DockPanel.Dock="Left" Data="{StaticResource PolishIconConnection}" Width="14" Height="14"
+                                          Stretch="Uniform" StrokeThickness="1.4" Stroke="{DynamicResource Soft}" Margin="0,0,7,0"/>
+                                    <TextBlock Text="{Binding}" TextWrapping="Wrap"/>
+                                </DockPanel></DataTemplate>
+                            </Expander.HeaderTemplate>
+                            <TextBlock Text="{DynamicResource FinalHelpDiagnosticsBody}" TextWrapping="Wrap" Margin="4,5"/>
+                        </Expander>
+                        <Expander x:Name="HelpKeys" Style="{StaticResource InspectorSection}"
+                                  Header="{DynamicResource FinalHelpKeys}" IsExpanded="False">
+                            <Expander.HeaderTemplate>
+                                <DataTemplate><DockPanel>
+                                    <Path DockPanel.Dock="Left" Data="{StaticResource PolishIconSettings}" Width="14" Height="14"
+                                          Stretch="Uniform" StrokeThickness="1.4" Stroke="{DynamicResource Soft}" Margin="0,0,7,0"/>
+                                    <TextBlock Text="{Binding}" TextWrapping="Wrap"/>
+                                </DockPanel></DataTemplate>
+                            </Expander.HeaderTemplate>
+                            <TextBlock Text="{DynamicResource FinalHelpKeysBody}" TextWrapping="Wrap" Margin="4,5"/>
+                        </Expander>
+                        <Expander x:Name="HelpAbout" Style="{StaticResource InspectorSection}"
+                                  Header="{DynamicResource FinalHelpAbout}" IsExpanded="False">
+                            <Expander.HeaderTemplate>
+                                <DataTemplate><DockPanel>
+                                    <Path DockPanel.Dock="Left" Data="{StaticResource PolishIconSettings}" Width="14" Height="14"
+                                          Stretch="Uniform" StrokeThickness="1.4" Stroke="{DynamicResource Soft}" Margin="0,0,7,0"/>
+                                    <TextBlock Text="{Binding}" TextWrapping="Wrap"/>
+                                </DockPanel></DataTemplate>
+                            </Expander.HeaderTemplate>
+                            <StackPanel><TextBlock Text="{DynamicResource FinalHelpAboutBody}" TextWrapping="Wrap" Margin="4,5"/><Button Content="{DynamicResource About}" Click="OpenAbout" HorizontalAlignment="Left"/></StackPanel>
+                        </Expander>
+                    </StackPanel>
+                    <StackPanel x:Name="FeedbackControls" Visibility="Collapsed">
+                        <TextBlock Text="{DynamicResource Feedback}" Style="{StaticResource SectionTitle}"/>
+                        <TextBlock Text="{DynamicResource FeedbackHelp}" TextWrapping="Wrap" Margin="0,9,0,9"/>
+                        <TextBox x:Name="FeedbackDraft" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="130"
+                                 AutomationProperties.Name="{DynamicResource FeedbackDraftName}"/>
+                        <Button Content="{DynamicResource CopyFeedback}" Click="CopyFeedbackDraft" HorizontalAlignment="Left" Margin="0,8,0,0"/>
+                    </StackPanel>
+                    </Grid>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+        </Grid>
+        <Border x:Name="Footer" Grid.Row="2" Background="{DynamicResource GlassSurface}" BorderBrush="{DynamicResource GlassBorder}" BorderThickness="0,1,0,0">
+            <DockPanel Margin="18,6">
+                <TextBlock DockPanel.Dock="Right" x:Name="ProfileLabel" Style="{StaticResource Muted}"/>
+                <Button x:Name="OutputStopButton" Style="{StaticResource SafeStopButton}" DockPanel.Dock="Right" Content="{DynamicResource OutputSafeStop}" Click="StopOutput"
+                        ToolTip="{DynamicResource OutputSafeStopTip}"
+                        Margin="8,0" Visibility="Collapsed"/>
+                <TextBlock x:Name="OutputFooter" DockPanel.Dock="Right" Style="{StaticResource Muted}" Margin="6,0"
+                           MaxWidth="390" TextTrimming="CharacterEllipsis"/>
+                <TextBlock DockPanel.Dock="Left" x:Name="ConnectionState" Foreground="{StaticResource Soft}" FontWeight="SemiBold" Margin="0,0,12,0" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+                <TextBlock x:Name="FooterNote" Style="{StaticResource Muted}" TextTrimming="CharacterEllipsis"/>
+            </DockPanel>
+        </Border>
+    </Grid>
+    <ContentControl x:Name="WelcomeHost" Visibility="Collapsed" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+    </Grid>
+</Window>

@@ -1,0 +1,52 @@
+{
+  "input": {
+    "ffmpeg-fc652537fd.tar.gz": "b16bb2c2a0affb8d50051d928d151b2879312e13a81f8fa3943b48fffdfcc56c",
+    "make.tar.zst": "af0bdba17f06fe037f0194069adaa31a8fe45f1a11381501896aea1fae37bd5d",
+    "nasm.tar.zst": "1ab3d9d7f86f57a66cc506799648527b9215c3eb1b7bd404d886d59b503a05b7"
+  },
+  "flags": [
+    "--toolchain=msvc",
+    "--extra-cflags=-MD",
+    "--arch=x86_64",
+    "--target-os=win64",
+    "--enable-shared",
+    "--disable-static",
+    "--enable-version3",
+    "--disable-debug",
+    "--disable-doc",
+    "--disable-autodetect",
+    "--disable-network",
+    "--disable-avdevice",
+    "--disable-devices",
+    "--disable-hwaccels",
+    "--disable-d3d11va",
+    "--disable-d3d12va",
+    "--disable-dxva2",
+    "--disable-mediafoundation",
+    "--disable-everything",
+    "--disable-programs",
+    "--enable-ffmpeg",
+    "--enable-avfilter",
+    "--enable-swscale",
+    "--enable-swresample",
+    "--enable-decoder=h264,rawvideo,mpeg4",
+    "--enable-parser=h264,mpeg4video",
+    "--enable-encoder=mpeg4,rawvideo",
+    "--enable-protocol=file,pipe",
+    "--enable-muxer=mp4,rawvideo,framemd5",
+    "--enable-demuxer=h264,rawvideo,mov",
+    "--enable-filter=scale,format",
+    "--extra-version=nebula-min2"
+  ],
+  "version": "n8.1.4-43-gfc652537fd",
+  "patches": {
+    "libavcodec/cbs.c": "22cf64cf6c3b15935a4248fe0113be7124e8cac355c8490f37238ff0cef5d812",
+    "libavcodec/put_bits.h": "5a7c9b1916f742ca09f52a8ecb606a4395ccad35790d676208889971de46aad1",
+    "libavcodec/bytestream.h": "6fd149bfe94c3fd77addb7ba079fe36912d6f6eaed0f5b8a35984439b27c124b",
+    "libavcodec/cbs_apv_syntax_template.c": "2a7a66c6b3c2c6a3712b1dd9d0e70908ed7cb830602c1c7bcc9793d5018fbee8",
+    "libavcodec/cbs_av1_syntax_template.c": "02d2170fd0357d08b3ffccf1a75747edb52d9a4752afc77b161ab675ba992bc2",
+    "libavutil/iamf.h": "b08077b764b94eb8f9c0a4ba586faf9a278e532bfdf6f150045412c3ff3fe4a9",
+    "libswscale/swscale_internal.h": "aa74da5882c3001afd91ddaf659fac393f89327f1e3dfdf5137534b0d31d7841"
+  },
+  "exit": 0
+}

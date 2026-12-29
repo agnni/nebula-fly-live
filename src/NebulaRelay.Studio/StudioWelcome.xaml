@@ -1,0 +1,73 @@
+<UserControl x:Class="NebulaRelay.Studio.StudioWelcome" x:ClassModifier="internal"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources><ResourceDictionary Source="NebulaGlass.xaml"/></UserControl.Resources>
+    <Grid Background="{StaticResource Deep}">
+        <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <Grid x:Name="Ambient" IsHitTestVisible="False" VerticalAlignment="Center" Width="860" Height="560" Opacity=".75">
+            <Grid.Background>
+                <RadialGradientBrush RadiusX=".48" RadiusY=".5" Center=".5,.38">
+                    <GradientStop Color="#49294663" Offset="0"/><GradientStop Color="#2616283B" Offset=".45"/>
+                    <GradientStop Color="#0016283B" Offset="1"/>
+                </RadialGradientBrush>
+            </Grid.Background>
+            <Ellipse Stroke="#2628F05A" Width="690" Height="290" RenderTransformOrigin=".5,.5" VerticalAlignment="Top" Margin="0,40,0,0">
+                <Ellipse.RenderTransform><RotateTransform Angle="-14"/></Ellipse.RenderTransform>
+            </Ellipse>
+            <Ellipse Stroke="#1828F05A" Width="760" Height="335" RenderTransformOrigin=".5,.5" VerticalAlignment="Top" Margin="0,26,0,0">
+                <Ellipse.RenderTransform><RotateTransform Angle="10"/></Ellipse.RenderTransform>
+            </Ellipse>
+        </Grid>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <Grid Margin="32,32,32,36">
+                <StackPanel x:Name="WelcomeHome" VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <Image x:Name="WelcomeMark" Source="{StaticResource NebulaMark}" Width="128" Height="128"
+                           Stretch="Uniform" Margin="0,0,0,24" RenderTransformOrigin=".5,.5">
+                        <Image.RenderTransform><ScaleTransform x:Name="WelcomeMarkScale"/></Image.RenderTransform>
+                    </Image>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <TextBlock Text="Nebula Fly" FontSize="53" FontWeight="Bold"/>
+                        <Ellipse Fill="{StaticResource LiveRed}" Width="9" Height="9" Margin="15,2,8,0"/>
+                        <TextBlock Text="LIVE" FontSize="17" FontWeight="Bold"/>
+                    </StackPanel>
+                    <TextBlock Text="Your flight. Your signal. Your freedom." HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" FontSize="23" Margin="0,13,0,0"/>
+                    <TextBlock Text="From Flight to Broadcast." Foreground="{StaticResource Soft}" HorizontalAlignment="Center" FontSize="16" Margin="0,10,0,27"/>
+                    <Button x:Name="FlyButton" Width="210" MinHeight="50" HorizontalAlignment="Center" Content="FLY" FontSize="21"
+                            Style="{StaticResource WelcomeFlyButton}" AutomationProperties.Name="{DynamicResource WelcomeFlyAction}" Click="Fly"/>
+                </StackPanel>
+                <StackPanel x:Name="WelcomeSelector" Visibility="Collapsed" VerticalAlignment="Center" HorizontalAlignment="Center" Width="620">
+                    <Image Source="{StaticResource NebulaMark}" Width="53" Height="53" Margin="0,0,0,20" HorizontalAlignment="Left"/>
+                    <TextBlock Text="{DynamicResource WelcomeChoose}" FontSize="35" FontWeight="Bold" Margin="0,0,0,19"/>
+                    <UniformGrid Columns="2">
+                        <Button x:Name="StandardModule" Click="EnterModule" AutomationProperties.Name="Standard Link" AutomationProperties.HelpText="{DynamicResource FinalStandard}"
+                                Margin="0,0,7,0" Padding="16,15" HorizontalContentAlignment="Stretch" MinHeight="124">
+                            <StackPanel>
+                                <TextBlock Text="Standard Link" FontWeight="Bold" FontSize="20" Margin="0,0,0,6"/>
+                                <TextBlock Text="{DynamicResource FinalStandard}" TextWrapping="Wrap" Foreground="{StaticResource Soft}"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="DirectModule" IsEnabled="False" AutomationProperties.Name="Direct Link"
+                                AutomationProperties.HelpText="{DynamicResource FinalDirect}" ToolTip="{DynamicResource FinalDirect}"
+                                ToolTipService.ShowOnDisabled="True"
+                                Margin="7,0,0,0" Padding="16,15" HorizontalContentAlignment="Stretch" MinHeight="124">
+                            <StackPanel>
+                                <TextBlock Text="Direct Link" FontWeight="Bold" FontSize="20" Margin="0,0,0,6"/>
+                                <TextBlock Text="{DynamicResource FinalDirect}" TextWrapping="Wrap" Foreground="{StaticResource Soft}"/>
+                            </StackPanel>
+                        </Button>
+                    </UniformGrid>
+                    <Button Content="{DynamicResource WelcomeBack}" Click="Back" HorizontalAlignment="Left" Margin="0,19,0,0"/>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+        <Border Grid.Row="1" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Background="{StaticResource Panel}" Padding="25,12">
+            <DockPanel>
+                <TextBlock x:Name="BuildLabel" DockPanel.Dock="Right" Foreground="{StaticResource Soft}" Margin="12,0,0,0"/>
+                <StackPanel>
+                    <TextBlock Text="Created by Geovanni Lima · @agnni.fpv" FontSize="11"/>
+                    <TextBlock Text="Made in Mexico. Built for the world." Foreground="{StaticResource Soft}" FontSize="10" Margin="0,4,0,0"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+    </Grid>
+</UserControl>

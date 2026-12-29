@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <PlatformTarget>x64</PlatformTarget>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Update="LICENSE.LiveView.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Compatibility/Upstream/LICENSE;Compatibility/Upstream/THIRD_PARTY_NOTICES.md" CopyToOutputDirectory="PreserveNewest" />
+    <InternalsVisibleTo Include="NebulaRelay.Receiver.Tests" />
+    <InternalsVisibleTo Include="NebulaRelay.Studio" />
+  </ItemGroup>
+</Project>

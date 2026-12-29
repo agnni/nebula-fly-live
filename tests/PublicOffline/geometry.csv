@@ -1,0 +1,4 @@
+mode,format,inputWidth,inputHeight,outputWidth,outputHeight,x,y,width,height
+Native,Native,1440,1080,1440,1080,0,0,1,1
+Fit,SixteenNine,1440,1080,1920,1080,0.125,0,0.75,1
+Fit,FourThree,1920,1080,1440,1080,0,0.125,1,0.75
