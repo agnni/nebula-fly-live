@@ -11,11 +11,11 @@ Producción audiovisual FPV · FPV video production
 ![V1 RC](https://img.shields.io/badge/V1-Release%20candidate-179B47?style=flat-square)
 ![Windows](https://img.shields.io/badge/Windows%2011-x64-142638?style=flat-square)
 ![GPL](https://img.shields.io/badge/License-GPL--3.0--or--later-179B47?style=flat-square)
-![Status](https://img.shields.io/badge/Release-Pending-596773?style=flat-square)
+![Status](https://img.shields.io/badge/Release-Pre--release-179B47?style=flat-square)
 
 **V1 · Clean 7 · Notice 1**
 
-**Lanzamiento público pendiente · Public release pending**
+**[Versión preliminar pública · Public pre-release](https://github.com/agnni/nebula-fly-live/releases/tag/v1.0.0-rc.v1.clean.7-notice.1)**
 
 [Versiones / Releases](https://github.com/agnni/nebula-fly-live/releases) · [Español](#español) · [English](#english) · [Manual / Quick start](QUICKSTART.md)
 
@@ -64,7 +64,7 @@ La protección de Programa permite supervisar Fuente sin enviar inmediatamente u
 
 ### Descargas
 
-> Enlaces previstos para la pre-release. Se habilitarán al publicarla.
+> Descargas de la versión preliminar. Extrae el ZIP completo antes de ejecutar el instalador.
 
 [![Installer](https://img.shields.io/badge/Installer-LLVM%201.0.309-179B47?style=flat-square)](https://github.com/agnni/nebula-fly-live/releases/download/v1.0.0-rc.v1.clean.7-notice.1/Nebula-Fly-LIVE-1.0.0-rc.v1.clean.7-Setup-notice1-LLVM-1.0.309.zip) [![Portable](https://img.shields.io/badge/Portable-Windows%20x64-142638?style=flat-square)](https://github.com/agnni/nebula-fly-live/releases/download/v1.0.0-rc.v1.clean.7-notice.1/Nebula-Fly-LIVE-1.0.0-rc.v1.clean.7-win-x64.zip) [![Studio](https://img.shields.io/badge/Studio-Source-142638?style=flat-square)](https://github.com/agnni/nebula-fly-live/releases/download/v1.0.0-rc.v1.clean.7-notice.1/Nebula-Fly-LIVE-1.0.0-rc.v1.clean.7-source.zip) [![Setup](https://img.shields.io/badge/Setup-Source-142638?style=flat-square)](https://github.com/agnni/nebula-fly-live/releases/download/v1.0.0-rc.v1.clean.7-notice.1/Nebula-Fly-LIVE-Setup-1.0.309-LLVM-Source.zip) [![SHA256SUMS](https://img.shields.io/badge/SHA256SUMS-Verificar-142638?style=flat-square)](https://github.com/agnni/nebula-fly-live/releases/download/v1.0.0-rc.v1.clean.7-notice.1/SHA256SUMS)
 
@@ -129,7 +129,7 @@ Program protection lets you check Source without immediately sending a recovered
 
 ### Downloads
 
-> Planned pre-release links. Downloads become available on publication.
+> Pre-release downloads. Extract the entire ZIP before running the installer.
 
 [![Installer](https://img.shields.io/badge/Installer-LLVM%201.0.309-179B47?style=flat-square)](https://github.com/agnni/nebula-fly-live/releases/download/v1.0.0-rc.v1.clean.7-notice.1/Nebula-Fly-LIVE-1.0.0-rc.v1.clean.7-Setup-notice1-LLVM-1.0.309.zip) [![Portable](https://img.shields.io/badge/Portable-Windows%20x64-142638?style=flat-square)](https://github.com/agnni/nebula-fly-live/releases/download/v1.0.0-rc.v1.clean.7-notice.1/Nebula-Fly-LIVE-1.0.0-rc.v1.clean.7-win-x64.zip) [![Studio](https://img.shields.io/badge/Studio-Source-142638?style=flat-square)](https://github.com/agnni/nebula-fly-live/releases/download/v1.0.0-rc.v1.clean.7-notice.1/Nebula-Fly-LIVE-1.0.0-rc.v1.clean.7-source.zip) [![Setup](https://img.shields.io/badge/Setup-Source-142638?style=flat-square)](https://github.com/agnni/nebula-fly-live/releases/download/v1.0.0-rc.v1.clean.7-notice.1/Nebula-Fly-LIVE-Setup-1.0.309-LLVM-Source.zip) [![SHA256SUMS](https://img.shields.io/badge/SHA256SUMS-Verify-142638?style=flat-square)](https://github.com/agnni/nebula-fly-live/releases/download/v1.0.0-rc.v1.clean.7-notice.1/SHA256SUMS)
 
