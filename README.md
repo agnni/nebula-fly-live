@@ -28,7 +28,7 @@ Producción audiovisual FPV · FPV video production
 </p>
 
 *Captura real del banco de pruebas: standby HDMI con barras de color sin cámara conectada.*
-  
+
 *Actual reference-rig screenshot: HDMI standby with color bars while no camera feed is available.*
 
 ## Español
@@ -64,23 +64,30 @@ La protección de Programa permite supervisar Fuente sin enviar inmediatamente u
 
 ### Descargas
 
-> **La distribución pública todavía no está habilitada.** Los paquetes correspondientes a Clean 7 · Notice 1 están preparados para una futura publicación.
+> Enlaces previstos para la pre-release. Se habilitarán al publicarla.
 
-| Paquete | Formato | Estado |
-|---|---|---|
-| **Portable para Windows x64** | ZIP | Pendiente de publicación |
-| **Código fuente correspondiente** | ZIP | Pendiente de publicación |
-| **Huellas SHA-256** | SHA256SUMS | Pendiente de publicación |
-| Instalador Setup | EXE | Excluido de esta entrega |
+[![Installer](https://img.shields.io/badge/Installer-LLVM%201.0.309-179B47?style=flat-square)](https://github.com/agnni/nebula-fly-live/releases/download/v1.0.0-rc.v1.clean.7-notice.1/Nebula-Fly-LIVE-1.0.0-rc.v1.clean.7-Setup-notice1-LLVM-1.0.309.zip) [![Portable](https://img.shields.io/badge/Portable-Windows%20x64-142638?style=flat-square)](https://github.com/agnni/nebula-fly-live/releases/download/v1.0.0-rc.v1.clean.7-notice.1/Nebula-Fly-LIVE-1.0.0-rc.v1.clean.7-win-x64.zip) [![Studio](https://img.shields.io/badge/Studio-Source-142638?style=flat-square)](https://github.com/agnni/nebula-fly-live/releases/download/v1.0.0-rc.v1.clean.7-notice.1/Nebula-Fly-LIVE-1.0.0-rc.v1.clean.7-source.zip) [![Setup](https://img.shields.io/badge/Setup-Source-142638?style=flat-square)](https://github.com/agnni/nebula-fly-live/releases/download/v1.0.0-rc.v1.clean.7-notice.1/Nebula-Fly-LIVE-Setup-1.0.309-LLVM-Source.zip) [![SHA256SUMS](https://img.shields.io/badge/SHA256SUMS-Verificar-142638?style=flat-square)](https://github.com/agnni/nebula-fly-live/releases/download/v1.0.0-rc.v1.clean.7-notice.1/SHA256SUMS)
+
+| Paquete | Formato | Bytes |
+|---|---|---:|
+| [Installer LLVM 1.0.309 · Windows x64](https://github.com/agnni/nebula-fly-live/releases/download/v1.0.0-rc.v1.clean.7-notice.1/Nebula-Fly-LIVE-1.0.0-rc.v1.clean.7-Setup-notice1-LLVM-1.0.309.zip) | ZIP | 4 040 174 |
+| [Portable · Windows x64](https://github.com/agnni/nebula-fly-live/releases/download/v1.0.0-rc.v1.clean.7-notice.1/Nebula-Fly-LIVE-1.0.0-rc.v1.clean.7-win-x64.zip) | ZIP | 3 190 771 |
+| [Código fuente de Studio](https://github.com/agnni/nebula-fly-live/releases/download/v1.0.0-rc.v1.clean.7-notice.1/Nebula-Fly-LIVE-1.0.0-rc.v1.clean.7-source.zip) | ZIP | 17 873 878 |
+| [Fuentes completas de Setup](https://github.com/agnni/nebula-fly-live/releases/download/v1.0.0-rc.v1.clean.7-notice.1/Nebula-Fly-LIVE-Setup-1.0.309-LLVM-Source.zip) | ZIP | 213 135 046 |
+| [SHA256SUMS](https://github.com/agnni/nebula-fly-live/releases/download/v1.0.0-rc.v1.clean.7-notice.1/SHA256SUMS) | TXT | 716 |
 
 [Ver versiones](https://github.com/agnni/nebula-fly-live/releases) · [Notas de versión](RELEASE-NOTES.md)
 
-La entrega Portable será gratuita, sin suscripciones obligatorias, con acceso equivalente al código fuente correspondiente. El ejecutable no tiene firma digital de editor. No desactives las protecciones de Windows; verifica la procedencia y las huellas antes de abrirlo.
+El lanzador **Setup LLVM 1.0.309** instala Studio Clean 7 / Notice 1 sin cambios. Windows muestra **1.0.308** en Aplicaciones porque se conserva el mismo MSI.
+
+El 30 de diciembre de 2026 se comprobó en un equipo con requisitos presentes la detección, la interfaz Midnight, la instalación, el acceso de escritorio, el registro en Windows, la apertura de Studio y la desinstalación. Quedan pendientes la descarga real de requisitos ausentes y las pruebas en otro equipo.
+
+**Patentes multimedia.** Al 30/12/2026, la consulta a Via LA sigue sin respuesta. No se ha confirmado cobertura ni exención para H.264 y MPEG-4 Parte 2 por territorio. La distribución gratuita no acredita una exención.
 
 ### Requisitos y compatibilidad
 
 - Windows 11 x64 con soporte vigente y GPU compatible con D3D11.
-- .NET Desktop Runtime 10 x64 y Visual C++ v14 x64 compatible.
+- Studio requiere .NET Desktop Runtime 10 x64 y VC++ v14 x64 desde 14.52.37025. Setup se inicia sin ellos y pide permiso antes de descargarlos o instalarlos.
 - Standard Link: antecedentes de pruebas con DJI Goggles 3 y O4 Pro mediante USB/RNDIS. O4 Lite tiene antecedentes de recepción inicial en una edición anterior.
 - La validación independiente de portabilidad, instalación y desinstalación de Clean 7 sigue pendiente y sin ejecutar; no se certifican todas las combinaciones de firmware, GPU o adaptador.
 - Reiniciar manualmente Share LiveView con todo conectado puede impedir recuperar vídeo.
@@ -89,10 +96,10 @@ La entrega Portable será gratuita, sin suscripciones obligatorias, con acceso e
 
 ### Primeros pasos
 
-Una vez publicada la entrega:
+Setup y Studio carecen de firma digital del editor. Mantén activas las protecciones de Windows.
 
-1. Descarga **Nebula-Fly-LIVE-1.0.0-rc.v1.clean.7-win-x64.zip** y **SHA256SUMS** de la misma versión. Verifica su origen e integridad.
-2. Extrae todo en una carpeta nueva y abre `NebulaRelay.Studio.exe`. Mantén los archivos del runtime juntos.
+1. Elige Installer o Portable. Descarga también SHA256SUMS y comprueba la procedencia y la huella del ZIP.
+2. Extrae el ZIP completo. Para instalar, abre el EXE de Setup y conserva sus licencias. Para usar Portable, abre `NebulaRelay.Studio.exe` sin mover los archivos. [Guía rápida](QUICKSTART.md).
 3. En FLY → Standard Link, comienza con Programa protegido. Para standby utiliza la salida HDMI; para vídeo de cámara comprueba Fuente y confirma antes de reanudar.
 4. Consulta el [manual breve](QUICKSTART.md) antes de habilitar una salida. En las pruebas de banco utiliza el equipo desarmado, sin hélices y bajo supervisión.
 
@@ -122,23 +129,30 @@ Program protection lets you check Source without immediately sending a recovered
 
 ### Downloads
 
-> **Public distribution is not enabled yet.** The matching Clean 7 · Notice 1 packages are prepared for a future release.
+> Planned pre-release links. Downloads become available on publication.
 
-| Package | Format | Status |
-|---|---|---|
-| **Windows x64 Portable** | ZIP | Publication pending |
-| **Corresponding source code** | ZIP | Publication pending |
-| **SHA-256 checksums** | SHA256SUMS | Publication pending |
-| Setup installer | EXE | Excluded from this delivery |
+[![Installer](https://img.shields.io/badge/Installer-LLVM%201.0.309-179B47?style=flat-square)](https://github.com/agnni/nebula-fly-live/releases/download/v1.0.0-rc.v1.clean.7-notice.1/Nebula-Fly-LIVE-1.0.0-rc.v1.clean.7-Setup-notice1-LLVM-1.0.309.zip) [![Portable](https://img.shields.io/badge/Portable-Windows%20x64-142638?style=flat-square)](https://github.com/agnni/nebula-fly-live/releases/download/v1.0.0-rc.v1.clean.7-notice.1/Nebula-Fly-LIVE-1.0.0-rc.v1.clean.7-win-x64.zip) [![Studio](https://img.shields.io/badge/Studio-Source-142638?style=flat-square)](https://github.com/agnni/nebula-fly-live/releases/download/v1.0.0-rc.v1.clean.7-notice.1/Nebula-Fly-LIVE-1.0.0-rc.v1.clean.7-source.zip) [![Setup](https://img.shields.io/badge/Setup-Source-142638?style=flat-square)](https://github.com/agnni/nebula-fly-live/releases/download/v1.0.0-rc.v1.clean.7-notice.1/Nebula-Fly-LIVE-Setup-1.0.309-LLVM-Source.zip) [![SHA256SUMS](https://img.shields.io/badge/SHA256SUMS-Verify-142638?style=flat-square)](https://github.com/agnni/nebula-fly-live/releases/download/v1.0.0-rc.v1.clean.7-notice.1/SHA256SUMS)
+
+| Package | Format | Bytes |
+|---|---|---:|
+| [Installer LLVM 1.0.309 · Windows x64](https://github.com/agnni/nebula-fly-live/releases/download/v1.0.0-rc.v1.clean.7-notice.1/Nebula-Fly-LIVE-1.0.0-rc.v1.clean.7-Setup-notice1-LLVM-1.0.309.zip) | ZIP | 4 040 174 |
+| [Portable · Windows x64](https://github.com/agnni/nebula-fly-live/releases/download/v1.0.0-rc.v1.clean.7-notice.1/Nebula-Fly-LIVE-1.0.0-rc.v1.clean.7-win-x64.zip) | ZIP | 3 190 771 |
+| [Studio source](https://github.com/agnni/nebula-fly-live/releases/download/v1.0.0-rc.v1.clean.7-notice.1/Nebula-Fly-LIVE-1.0.0-rc.v1.clean.7-source.zip) | ZIP | 17 873 878 |
+| [Full Setup source](https://github.com/agnni/nebula-fly-live/releases/download/v1.0.0-rc.v1.clean.7-notice.1/Nebula-Fly-LIVE-Setup-1.0.309-LLVM-Source.zip) | ZIP | 213 135 046 |
+| [SHA256SUMS](https://github.com/agnni/nebula-fly-live/releases/download/v1.0.0-rc.v1.clean.7-notice.1/SHA256SUMS) | TXT | 716 |
 
 [View releases](https://github.com/agnni/nebula-fly-live/releases) · [Release notes](RELEASE-NOTES.md)
 
-Portable will be free, with no mandatory subscriptions and equivalent access to the corresponding source code. The executable has no digital publisher signature. Keep Windows protections enabled and verify the download origin and checksums before running it.
+**Setup LLVM 1.0.309** installs the unchanged Studio Clean 7 / Notice 1. Windows Apps shows **1.0.308** because the MSI is unchanged.
+
+On 30 December 2026, local testing with prerequisites present confirmed detection, Midnight UI, installation, desktop shortcut, Windows registration, Studio startup and removal. Downloading missing prerequisites and testing on a second PC remain unverified.
+
+**Multimedia patents.** As of 30 December 2026, our inquiry to Via LA remains unanswered. Territorial patent coverage or exemptions for H.264 and MPEG-4 Part 2 have not been confirmed. Free distribution does not establish an exemption.
 
 ### Requirements and compatibility
 
 - A supported Windows 11 x64 release and D3D11-compatible graphics.
-- .NET Desktop Runtime 10 x64 and a compatible Visual C++ v14 x64 runtime.
+- Studio requires .NET Desktop Runtime 10 x64 and VC++ v14 x64 14.52.37025 or newer. Setup starts independently and asks permission before downloading or installing them.
 - Standard Link: earlier testing with DJI Goggles 3 and O4 Pro via USB/RNDIS. O4 Lite had initial reception on an earlier build.
 - Independent Clean 7 portability, installation and removal testing remains pending and unperformed; not all firmware, GPU or adapter combinations are qualified.
 - Manually restarting Share LiveView while everything remains connected can prevent video recovery.
@@ -147,10 +161,10 @@ Portable will be free, with no mandatory subscriptions and equivalent access to 
 
 ### Getting started
 
-Once the delivery is published:
+Setup and Studio have no publisher signature. Keep Windows protections enabled.
 
-1. Download **Nebula-Fly-LIVE-1.0.0-rc.v1.clean.7-win-x64.zip** and **SHA256SUMS** from the same release. Verify the origin and integrity of both.
-2. Extract the complete archive to a fresh folder and run `NebulaRelay.Studio.exe`. Keep the runtime files together.
+1. Choose Installer or Portable. Download SHA256SUMS too and check the ZIP origin and hash.
+2. Extract the whole ZIP. To install, open the Setup EXE and retain its licenses. For Portable, run `NebulaRelay.Studio.exe` with its files in place. [Quick start](QUICKSTART.md).
 3. In FLY → Standard Link, start with Program protected. For standby, use the HDMI output; for camera video, check Source and confirm before resuming.
 4. Read the [quick guide](QUICKSTART.md) before enabling an output. Use a supervised, disarmed bench with propellers removed.
 
@@ -164,9 +178,9 @@ V1 prioritizes Standard Link stability and Program control. Future research incl
 
 **Clean 7 · Notice 1**
 
-ES · Esta revisión sólo corrige los créditos de FFmpeg en Acerca de. Conserva el número de versión. Verifica ambos ZIP con el mismo SHA256SUMS y extrae Portable en una carpeta nueva.
+ES · Notice 1 actualiza los créditos de FFmpeg en Acerca de. Verifica cada descarga con el SHA256SUMS de esta versión.
 
-EN · This revision only corrects the FFmpeg credits in About. The version number is unchanged. Verify both ZIPs against the same SHA256SUMS and extract Portable to a new folder.
+EN · Notice 1 updates the FFmpeg credits in About. Check each download against this release’s SHA256SUMS.
 
 El candidato de distribución se conserva en su [commit de referencia](https://github.com/agnni/nebula-fly-live/tree/8a8382f3c88c0fafffd7ef7e1619df748c9e5660). Esta presentación se versiona por separado del paquete.
 
@@ -174,11 +188,11 @@ The distribution candidate is preserved at its [reference commit](https://github
 
 ### SHA-256 · PowerShell
 
-Desde la carpeta de descargas, comprueba los dos ZIP que hayas descargado. Si falta una entrada o no coincide, detente. / In the download folder verify the archives you downloaded. Stop on a missing entry or mismatch.
+Verifica los archivos descargados desde su carpeta. Detente si falta la huella o no coincide. / Verify downloaded files in their folder. Stop if a hash is missing or does not match.
 
 ```powershell
 $files = Get-Content -LiteralPath .\SHA256SUMS
-foreach ($name in 'Nebula-Fly-LIVE-1.0.0-rc.v1.clean.7-win-x64.zip','Nebula-Fly-LIVE-1.0.0-rc.v1.clean.7-source.zip') {
+foreach ($name in 'Nebula-Fly-LIVE-1.0.0-rc.v1.clean.7-Setup-notice1-LLVM-1.0.309.zip','Nebula-Fly-LIVE-1.0.0-rc.v1.clean.7-source.zip','Nebula-Fly-LIVE-1.0.0-rc.v1.clean.7-win-x64.zip','Nebula-Fly-LIVE-Setup-1.0.309-LLVM-Source.zip','PORTABILITY.md','QUICKSTART.md','RELEASE-NOTES.md') {
     if (Test-Path -LiteralPath $name -PathType Leaf) {
         $digest = (Get-FileHash -LiteralPath $name -Algorithm SHA256).Hash
         if ($files -notcontains "$digest  $name") { throw "SHA-256 mismatch: $name" }
@@ -191,7 +205,11 @@ La huella verifica integridad respecto de la lista. Comprueba también el origen
 
 ### Código fuente / Source
 
+El ZIP Source de Setup incluye código, licencias, fuentes de dependencias, las instrucciones BUILD.md y el ZIP de fuentes de Studio. Para reconstruir el lanzador exacto, usa el EXE del Installer como entrada de datos para extraer su MSI sin ejecutarlo.
+
 El ZIP `Nebula-Fly-LIVE-1.0.0-rc.v1.clean.7-source.zip` acompaña al Portable de la misma versión sin coste adicional. Incluye las fuentes correspondientes, FFmpeg, avisos, cambios y [recetas de reconstrucción y reenlace](BUILD.md). La distribución oficial es gratuita, sin suscripciones obligatorias. Se permiten usos personales, educativos y profesionales.
+
+Setup Source includes code, licenses, upstream sources, BUILD.md and the Studio source ZIP. For an exact rebuild, supply the Installer EXE as data to extract its MSI without running it.
 
 The matching Source ZIP accompanies Portable at no extra charge. It includes the corresponding code, FFmpeg, notices, changes and [rebuild and relinking instructions](BUILD.md). Official builds are free with no mandatory subscription. Personal, educational and professional use is welcome.
 

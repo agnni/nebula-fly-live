@@ -1,12 +1,23 @@
 # Nebula Fly LIVE · V1 Clean 7 · 1.0.0-rc.v1.clean.7
 
-**Clean 7 · Notice 1**  
-ES · Esta revisión sólo corrige los créditos de FFmpeg en Acerca de. Conserva el número de versión. Verifica ambos ZIP con el mismo SHA256SUMS y extrae Portable en una carpeta nueva.  
-EN · This revision only corrects the FFmpeg credits in About. The version number is unchanged. Verify both ZIPs against the same SHA256SUMS and extract Portable to a new folder.
+**Clean 7 · Notice 1**
+ES · Notice 1 actualiza los créditos de FFmpeg en Acerca de. Verifica cada descarga con el SHA256SUMS de esta versión.
+EN · Notice 1 updates the FFmpeg credits in About. Check each download against this release’s SHA256SUMS.
 
 ## Manual breve · Español
 
 **Preparación.** Windows 11 x64 con soporte vigente, GPU D3D11, .NET Desktop Runtime 10 x64 y Visual C++ v14 x64 desde 14.52.37025. Ver DEPENDENCIES.md y PORTABILITY.md. Comprueba el archivo con el SHA-256 facilitado por el titular. El ejecutable carece de firma digital de editor. Verifica también el origen de SHA256SUMS.
+
+**Installer · Windows x64**
+
+El lanzador **Setup LLVM 1.0.309** instala Studio Clean 7 / Notice 1 sin cambios. Windows muestra **1.0.308** en Aplicaciones porque se conserva el mismo MSI.
+
+1. Verifica el ZIP con SHA256SUMS. Extrae todo en una carpeta nueva. Conserva los avisos y las licencias junto al EXE.
+2. Si ya usabas Studio, respalda tus preferencias y grabaciones. Si Windows ya muestra **Nebula Fly LIVE V1 Clean 7 Notice 1**, no instales una segunda copia.
+3. Abre `Nebula-Fly-LIVE-1.0.0-rc.v1.clean.7-Setup-notice1-LLVM-1.0.309.exe`. Comprueba los requisitos y revisa cada permiso de descarga o instalación. Setup y Studio no tienen firma digital del editor. Mantén las protecciones de Windows activas.
+4. Selecciona una carpeta nueva y los accesos que necesites. Para desinstalar usa **Configuración → Aplicaciones → Aplicaciones instaladas**. Conserva los runtimes compartidos.
+
+El 30 de diciembre de 2026 se comprobó en un equipo con requisitos presentes la detección, la interfaz Midnight, la instalación, el acceso de escritorio, el registro en Windows, la apertura de Studio y la desinstalación. Quedan pendientes la descarga real de requisitos ausentes y las pruebas en otro equipo.
 
 **Portable**. Extrae todo en una carpeta nueva. Inicia NebulaRelay.Studio.exe sin argumentos. Conserva la carpeta runtime y los demás archivos. No mezcles versiones.
 
@@ -23,6 +34,17 @@ EN · This revision only corrects the FFmpeg credits in About. The version numbe
 ## Quick guide · English
 
 **Requirements.** Use a supported Windows 11 x64 release, D3D11 graphics, .NET Desktop Runtime 10 x64 and Visual C++ v14 x64 version 14.52.37025 or newer. Read DEPENDENCIES.md and PORTABILITY.md. Compare the package SHA-256 with the publisher's checksum. The executable has no publisher signature. Also verify the origin of SHA256SUMS.
+
+**Installer · Windows x64**
+
+**Setup LLVM 1.0.309** installs the unchanged Studio Clean 7 / Notice 1. Windows Apps shows **1.0.308** because the MSI is unchanged.
+
+1. Verify the ZIP against SHA256SUMS. Extract all files to a new folder. Keep the notices and licenses with the EXE.
+2. Back up existing preferences and recordings. If Windows already lists **Nebula Fly LIVE V1 Clean 7 Notice 1**, do not install a second copy.
+3. Open `Nebula-Fly-LIVE-1.0.0-rc.v1.clean.7-Setup-notice1-LLVM-1.0.309.exe`. Review prerequisites and each request to download or install software. Setup and Studio have no digital publisher signature. Keep Windows protections enabled.
+4. Choose a fresh directory and optional shortcuts. To uninstall use **Settings → Apps → Installed apps**. Keep shared runtimes installed.
+
+On 30 December 2026, local testing with prerequisites present confirmed detection, Midnight UI, installation, desktop shortcut, Windows registration, Studio startup and removal. Downloading missing prerequisites and testing on a second PC remain unverified.
 
 **Portable**. Extract all files to a fresh folder. Run NebulaRelay.Studio.exe without arguments. Keep the runtime folder and all accompanying files together. Never mix builds.
 
